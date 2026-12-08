@@ -102,12 +102,17 @@ button:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .music-chip.playing .music-bars i { animation: none; height: 70%; } }
 .logo-sep { width: 1px; align-self: stretch; background: #D9DFEA; }
 /* título: imagem (assets/logos/titulo.*) com fundo transparente; encolhe pela largura e pela altura da tela */
-.game-title { margin: 0; line-height: 0; }
+.game-title { margin: 0; line-height: 0; position: relative; isolation: isolate; }
+/* halo escuro atrás do título: as letras são claras e precisam de contraste sobre a cidade */
+.game-title::before {
+  content: ""; position: absolute; inset: -35% -10%; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(9, 22, 46, 0.85) 45%, rgba(9, 22, 46, 0.5) 72%, rgba(9, 22, 46, 0) 100%);
+}
 .game-title picture { display: block; }
 .game-title img {
   display: block; width: 100%; height: auto; max-height: 30vh; max-height: 30dvh;
   object-fit: contain; object-position: left center;
-  filter: drop-shadow(0 8px 22px rgba(5, 12, 30, 0.45));
+  filter: drop-shadow(0 4px 18px rgba(5, 12, 30, 0.55));
 }
 
 /* botões da tela de vitória */
