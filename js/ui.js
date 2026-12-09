@@ -29,7 +29,15 @@ window.CT = window.CT || {};
   UI.supportLogos = function () {
     return (CT.CONFIG.logosApoio || []).map((l, i) => (i ? '<span class="logo-sep" aria-hidden="true"></span>' : "") + `<img class="logo-${esc(l.id || (l.arquivo.split("/").pop() || "").replace(/\.\w+$/, ""))}" src="${esc(l.arquivo)}" alt="${esc(l.nome)}" title="${esc(l.nome)}">`).join("");
   };
+  UI.rankingAtivo = () => CT.CONFIG.rankingAtivo !== false;
   UI.init = function () {
+    // ranking oculto (CT.CONFIG.rankingAtivo = false): tira o botão e os textos que falam dele
+    if (!UI.rankingAtivo()) {
+      $("btn-ranking").hidden = true;
+      $("howto-score-title").textContent = "Pontuação";
+      $("howto-score-text").innerHTML = "O tempo de cada resposta começa quando a caixa com a pergunta aparece: <b>quanto mais rápido acertar, mais pontos</b>. No final, você vê sua pontuação, os acertos e o tempo da partida.";
+      $("pause-confirm-rank").textContent = "Você verá sua pontuação até aqui.";
+    }
     // textos da tela inicial vindos de data.js
     $("title-logos").innerHTML = UI.supportLogos();
     $("title-lead").textContent = CT.CONFIG.chamada;
@@ -590,7 +598,7 @@ window.CT = window.CT || {};
         <div class="stat"><b>${R.tempoTexto(st.tempo)}</b><span>tempo de partida</span></div>
       </div>
       <p class="victory-msg">${paras(msg)}</p>
-      <div class="end-rank" id="end-rank">
+      ${UI.rankingAtivo() ? `<div class="end-rank" id="end-rank">
         <form class="rank-form" id="rank-form" autocomplete="off" novalidate>
           <label for="rank-name">Digite seu nome para registrar a pontuação no ranking</label>
           <div class="rank-input-row">
@@ -600,8 +608,8 @@ window.CT = window.CT || {};
           <small class="rank-err" id="rank-err" hidden>Digite pelo menos 2 letras.</small>
           ${st.faseInicial > 0 ? `<small class="rank-note">Partida iniciada na fase ${st.faseInicial + 1} (pela seleção de fases).</small>` : ""}
         </form>
-      </div>
-      <div class="victory-actions" id="end-actions" hidden>
+      </div>` : ""}
+      <div class="victory-actions" id="end-actions"${UI.rankingAtivo() ? " hidden" : ""}>
         <button class="btn-primary" id="btn-replay">JOGAR NOVAMENTE</button>
         ${tipo === "vitoria" && h.explore ? '<button class="btn-ghost" id="btn-explore">CONTINUAR EXPLORANDO</button>' : ""}
         <button class="btn-ghost" id="btn-home">TELA INICIAL</button>
@@ -609,6 +617,13 @@ window.CT = window.CT || {};
       <div class="victory-org"><div class="victory-logos">${UI.supportLogos() || UI.emblem()}</div><span>${esc(CT.CONFIG.evento)}</span></div>
     </div>`;
     v.hidden = false; v.scrollTop = 0;
+    if (!UI.rankingAtivo()) {   // ranking oculto: sem registro de nome, botões já aparecem
+      $("btn-replay").onclick = h.replay;
+      if ($("btn-explore")) $("btn-explore").onclick = h.explore;
+      $("btn-home").onclick = h.home;
+      setTimeout(() => $("btn-replay").focus(), 400);
+      return;
+    }
     const input = $("rank-name");
     $("rank-form").onsubmit = (e) => {
       e.preventDefault();

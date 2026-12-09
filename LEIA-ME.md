@@ -85,6 +85,8 @@ Os textos de Seu Lima, das estações 1 a 7, do Corrupson e da tela final seguem
 
 ### Pontuação e ranking
 
+> **Ranking oculto no momento.** Em `js/data.js`, `rankingAtivo: false` esconde o botão RANKING e o registro de nome no fim da partida, e não conecta ao Firebase. A pontuação continua sendo calculada e aparece na tela de resultado. Para reativar tudo como descrito abaixo, troque para `rankingAtivo: true`.
+
 - **Pontuação:** cada resposta certa vale **100 pontos** + um **bônus de rapidez** de até **100 pontos**. O bônus fica completo nos primeiros 5 segundos e depois cai 3 pontos por segundo (zera em cerca de 38 segundos). Durante a pergunta, um indicador "Rapidez +N" mostra o bônus diminuindo.
 - **Tempo de resposta:** começa quando a caixa com a pergunta aparece e para na resposta certa. A leitura da curiosidade, antes da pergunta, não conta; tentativas erradas contam. Se o jogador fechar o diálogo e voltar depois, o cronômetro daquela pergunta continua de onde parou.
 - **Tempo de partida:** um cronômetro no painel mostra o tempo total da partida (pausa não conta). Ele serve de desempate no ranking.

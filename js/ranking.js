@@ -52,6 +52,7 @@
     };
   }
   function iniciarOnline() {
+    if (CT.CONFIG && CT.CONFIG.rankingAtivo === false) return; // ranking oculto: não conecta ao Firebase
     const cfg = (CT.CONFIG && CT.CONFIG.rankingOnline) || {}, fb = cfg.firebase || {};
     if (!fb.apiKey || !fb.projectId) return;
     if (!window.firebase || !firebase.firestore) { console.warn("Ranking online: Firebase não carregou; usando o ranking local."); return; }

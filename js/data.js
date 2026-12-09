@@ -93,6 +93,12 @@ CT.CONFIG = {
   // colecao: nome da lista no Firestore; precisa começar com "ranking".
   // Troque o nome (ex.: "ranking-teste" → "ranking-evento") para começar
   // um ranking novo, sem as partidas de teste.
+  // Ranking visível para os jogadores. Com false, a pontuação continua sendo
+  // calculada e mostrada no fim da partida, mas o botão RANKING some do menu,
+  // ninguém registra o nome e nada é enviado ao Firebase. Volte para true
+  // para reativar tudo exatamente como era.
+  rankingAtivo: false,
+
   rankingOnline: {
     firebase: {
       apiKey: "AIzaSyC9DN0_LcyuuSJbYoC-aBy_UdeMQXCccFQ",

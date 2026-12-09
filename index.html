@@ -72,8 +72,8 @@
             <li><b>Pergunta</b><span>Escolha uma de quatro alternativas (A, B, C ou D).</span></li>
             <li><b>Resultado</b><span>Acertou: +100 pontos, mais um bônus de até 100 pela rapidez, e a próxima rua se abre. Errou: veja a explicação e tente de novo (o tempo continua correndo).</span></li>
           </ol>
-          <h3>Pontuação e ranking</h3>
-          <p>O tempo de cada resposta começa quando a caixa com a pergunta aparece: <b>quanto mais rápido acertar, mais pontos</b>. No final, você digita seu nome e a pontuação entra no <b>ranking</b>.</p>
+          <h3 id="howto-score-title">Pontuação e ranking</h3>
+          <p id="howto-score-text">O tempo de cada resposta começa quando a caixa com a pergunta aparece: <b>quanto mais rápido acertar, mais pontos</b>. No final, você digita seu nome e a pontuação entra no <b>ranking</b>.</p>
           <h3>Pela cidade</h3>
           <p>Siga a <b>seta amarela</b> no chão e o mapa. Portões vermelhos só abrem depois do prédio anterior. A cada etapa o dia avança e o clima muda.</p>
         </section>
@@ -165,7 +165,7 @@
         <button class="menu-btn danger" data-act="sair"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h5v16h-5"/><path d="M10 8l-4 4 4 4M6 12h10"/></svg><span>SAIR DO JOGO</span></button>
       </nav>
       <div class="pause-confirm" id="pause-confirm" hidden>
-        <p id="pause-confirm-text"><b>Encerrar a partida?</b> Sua pontuação até aqui vai para o ranking.</p>
+        <p id="pause-confirm-text"><b>Encerrar a partida?</b> <span id="pause-confirm-rank">Sua pontuação até aqui vai para o ranking.</span></p>
         <div class="menu-list confirm-row">
           <button class="menu-btn danger" data-act="confirmar-sair"><span>SIM, ENCERRAR</span></button>
           <button class="menu-btn" data-act="cancelar-sair"><span>CANCELAR</span></button>
