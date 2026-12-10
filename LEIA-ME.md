@@ -10,15 +10,21 @@ Ao longo da jornada o tempo passa. O jogo começa numa manhã de primavera, segu
 
 ## Como executar
 
-O jogo **não precisa de servidor, instalação nem internet**.
+O jogo é um projeto **Next.js**. O código do jogo (Three.js) fica em `public/` e é o mesmo de antes; o Next.js monta a página (`app/`) e gera o site publicado.
 
-1. Descompacte a pasta `jornada-transparencia` em qualquer lugar do computador.
-2. Dê dois cliques em **`index.html`**. Ele abre no navegador padrão.
+**Para jogar ou testar no computador** (precisa do [Node.js](https://nodejs.org) 20 ou mais novo):
+
+1. Na pasta `jornada-transparencia`, rode `npm install` (só na primeira vez).
+2. Rode `npm run dev` e abra `http://localhost:3000` no navegador. Alterações em `app/` aparecem na hora; depois de editar arquivos de `public/` (como `public/js/data.js`), recarregue a página.
 3. Aperte **F11** para tela cheia e clique em **INICIAR A AVENTURA**. Na tela inicial também ficam **SELECIONAR FASE**, **COMO JOGAR** (tutorial com os controles) e **CRÉDITOS**; use as setas ↑ ↓ e ENTER para escolher.
 
-Navegadores recomendados: **Google Chrome** ou **Microsoft Edge** atualizados. O Firefox também funciona.
+**Para gerar a versão de publicação:** `npm run build` cria a pasta `out/`, um site estático (sem servidor) que pode ir para qualquer hospedagem. Para conferir essa versão no computador, rode `npm start` e abra o endereço que aparecer. Para publicar numa subpasta, defina `NEXT_PUBLIC_BASE_PATH` (ex.: `/jornada-transparencia`) antes do build.
 
-> Se algum navegador bloquear a abertura direta do arquivo, abra a pasta num servidor local simples, por exemplo com `python -m http.server` dentro da pasta, e acesse `http://localhost:8000`.
+**GitHub Pages:** o workflow `.github/workflows/deploy.yml` gera e publica o jogo sozinho a cada push na branch `main`. No GitHub, em **Settings → Pages → Source**, escolha **GitHub Actions** (uma vez só).
+
+> O jogo não abre mais com dois cliques num `index.html`: a página precisa ser servida por `npm run dev`, `npm start` ou uma hospedagem. Depois de carregado, ele não precisa de internet (exceto para o ranking online).
+
+Navegadores recomendados: **Google Chrome** ou **Microsoft Edge** atualizados. O Firefox também funciona.
 
 ## Controles
 
@@ -57,7 +63,7 @@ O jogo funciona no navegador do celular e do tablet, com os mesmos arquivos. A t
 
 - **Na horizontal:** no celular, o jogo pede para girar o aparelho. No tablet funciona nas duas posições.
 - **Tela cheia:** no Android e no iPad, o jogo entra em tela cheia ao começar a partida. No iPhone, o Safari não permite: use **Compartilhar → Adicionar à Tela de Início**; aberto pelo ícone, o jogo ocupa a tela toda. No Android, **Adicionar à tela inicial** faz o mesmo.
-- **Desempenho:** em celulares e tablets o jogo usa as configurações de `celular` em `CT.CONFIG` (`js/data.js`): sem sombras e resolução menor. Em qualquer aparelho, se a imagem ficar lenta, a resolução cai sozinha e volta a subir quando houver folga (`resolucaoAdaptativa`).
+- **Desempenho:** em celulares e tablets o jogo usa as configurações de `celular` em `CT.CONFIG` (`public/js/data.js`): sem sombras e resolução menor. Em qualquer aparelho, se a imagem ficar lenta, a resolução cai sozinha e volta a subir quando houver folga (`resolucaoAdaptativa`).
 - **Sensibilidade:** o giro da câmera ao arrastar o dedo fica em `celular.sensibilidadeToque`.
 - O jogo precisa estar num endereço web (como o GitHub Pages) para abrir no celular.
 
@@ -75,7 +81,7 @@ O jogo funciona no navegador do celular e do tablet, com os mesmos arquivos. A t
 | 8 | Dados Abertos | Lucas |
 | ★ | Torre da Transparência | Corrupson (chefe final) |
 
-Os textos de Seu Lima, das estações 1 a 7, do Corrupson e da tela final seguem o roteiro revisado pela equipe em 12/11 (na estação 1, as falas do roteiro são ditas pelo Prefeito). Cada página de fala pode ter vários parágrafos, separados por uma linha em branco (`\n\n` no texto, em `js/data.js`). O campo `falaConcluido` de cada estação é a frase dita quando o jogador volta a falar com o servidor depois de concluir a estação. A estação 8 (Dados Abertos) não estava no roteiro revisado e continua com o texto anterior.
+Os textos de Seu Lima, das estações 1 a 7, do Corrupson e da tela final seguem o roteiro revisado pela equipe em 12/11 (na estação 1, as falas do roteiro são ditas pelo Prefeito). Cada página de fala pode ter vários parágrafos, separados por uma linha em branco (`\n\n` no texto, em `public/js/data.js`). O campo `falaConcluido` de cada estação é a frase dita quando o jogador volta a falar com o servidor depois de concluir a estação. A estação 8 (Dados Abertos) não estava no roteiro revisado e continua com o texto anterior.
 
 - A cidade tem 9 bairros ligados por ruas. Cada passagem entre bairros fica fechada por um **portão** (cancela, grades e cones).
 - Cada resposta certa vale **100 pontos + bônus de rapidez** (veja abaixo). Ao sair do prédio, o portão abre com uma animação e libera o bairro seguinte.
@@ -85,7 +91,7 @@ Os textos de Seu Lima, das estações 1 a 7, do Corrupson e da tela final seguem
 
 ### Pontuação e ranking
 
-> **Ranking oculto no momento.** Em `js/data.js`, `rankingAtivo: false` esconde o botão RANKING e o registro de nome no fim da partida, e não conecta ao Firebase. A pontuação continua sendo calculada e aparece na tela de resultado. Para reativar tudo como descrito abaixo, troque para `rankingAtivo: true`.
+> **Ranking oculto no momento.** Em `public/js/data.js`, `rankingAtivo: false` esconde o botão RANKING e o registro de nome no fim da partida, e não conecta ao Firebase. A pontuação continua sendo calculada e aparece na tela de resultado. Para reativar tudo como descrito abaixo, troque para `rankingAtivo: true`.
 
 - **Pontuação:** cada resposta certa vale **100 pontos** + um **bônus de rapidez** de até **100 pontos**. O bônus fica completo nos primeiros 5 segundos e depois cai 3 pontos por segundo (zera em cerca de 38 segundos). Durante a pergunta, um indicador "Rapidez +N" mostra o bônus diminuindo.
 - **Tempo de resposta:** começa quando a caixa com a pergunta aparece e para na resposta certa. A leitura da curiosidade, antes da pergunta, não conta; tentativas erradas contam. Se o jogador fechar o diálogo e voltar depois, o cronômetro daquela pergunta continua de onde parou.
@@ -97,7 +103,7 @@ Os textos de Seu Lima, das estações 1 a 7, do Corrupson e da tela final seguem
   - **Compartilhado (Firebase):** com o projeto Firebase configurado (veja **Ranking compartilhado** abaixo), todos os aparelhos (PC, celular, tablet) gravam e leem o mesmo ranking, atualizado ao vivo. A janela do ranking mostra "● ao vivo" quando está conectada. Se a internet cair, a partida fica guardada no aparelho e é enviada sozinha quando a conexão voltar, mesmo que o jogo seja fechado.
   - **Local:** sem a configuração do Firebase, o ranking fica no navegador do próprio computador, sem internet e sem servidor. Ele continua lá depois de fechar e abrir o jogo, desde que seja o **mesmo computador e o mesmo navegador**. Uma janela anônima ou a limpeza dos dados de navegação apaga o ranking.
 - **Exportar e limpar:** na tela do ranking, **EXPORTAR PLANILHA (CSV)** baixa todas as partidas num arquivo que abre no Excel ou no LibreOffice (bom para premiar os vencedores ou guardar o histórico). No modo local, **LIMPAR RANKING** apaga tudo; é preciso clicar duas vezes para confirmar. No modo compartilhado esse botão não aparece (senão qualquer jogador apagaria o ranking de todos): veja abaixo como começar um ranking novo.
-- Para mudar os valores, edite `pontosPorAcerto` e `bonusRapidez` em `CT.CONFIG` (`js/data.js`). O texto da tela de partida encerrada fica em `CT.ENCERRADA`.
+- Para mudar os valores, edite `pontosPorAcerto` e `bonusRapidez` em `CT.CONFIG` (`public/js/data.js`). O texto da tela de partida encerrada fica em `CT.ENCERRADA`.
 
 ### Batalha contra o Corrupson
 
@@ -113,7 +119,7 @@ Os textos de Seu Lima, das estações 1 a 7, do Corrupson e da tela final seguem
 - Ao clicar em **INICIAR A AVENTURA** (ou escolher uma fase), aparece a tela **Escolha sua personagem**, com 6 opções: **Ana** (estudante de jornalismo, criada a partir de um desenho: tranças nagô com rabo de tranças em degradê sobre o ombro, argolas douradas, pinta na testa, batom vermelho, camisa social listrada com decote em V, relógio prateado, calça marrom com cinto e correntes), **Pricylla** (professora de história, criada a partir de um desenho: cabelo preto liso e comprido, sorriso discreto de boca fechada, óculos de grau gatinho de armação preta fina, blazer preto, camisa branca, calça social preta, sapato preto de salto e colar dourado com pingente de coração), **Caio** (músico e líder comunitário, criado a partir de um desenho: barba cheia, cabelo curto com degradê, sorriso com aparelho, camiseta vermelha de manga curta e corrente dourada com crucifixo), **Paulo** (jornalista investigativo, criado a partir de um desenho: cabelo preto curto, sorriso largo, terno azul, camisa branca e gravata vinho), **Ana Beatriz** (comunicadora digital, criada a partir de um desenho: cabelo preto liso, puxado para trás e preso em rabo de cavalo, sobrancelhas grossas, delineado, óculos de grau de armação rosa-clara, sorriso de canto, colar dourado com pingente de florzinha, casaco de oncinha aberto e blusa preta canelada) e **Seu Antônio** (contador aposentado, criado a partir de um desenho: cabelo e sobrancelhas grisalhos, rugas, sorriso tranquilo, camisa social azul-marinho e relógio preto no pulso).
 - A personagem aparece em 3D ao lado do painel e acena quando é escolhida. Use as setas ← → (ou clique nos cartões) e ENTER para começar; ESC volta ao menu.
 - O jogo lembra a última escolha neste computador. Textos como "Bem-vinda/Bem-vindo" e o título da vitória ("Guardiã/Guardião da Transparência") acompanham a personagem, e o ranking mostra com quem cada partida foi jogada.
-- Para mudar nomes, descrições, cores ou acessórios, edite `CT.PERSONAGENS` em `js/data.js`.
+- Para mudar nomes, descrições, cores ou acessórios, edite `CT.PERSONAGENS` em `public/js/data.js`.
 
 ### Seleção de fases
 
@@ -147,7 +153,7 @@ O que muda na tela:
 - **Chuva:** gotas, céu escuro, ruas molhadas com reflexo, poças que secam devagar e som de chuva. Na chuva forte também há trovões.
 - **Noite:** postes acesos com luz no chão, janelas iluminadas, lua e estrelas. Uma luz suave acompanha o personagem para não atrapalhar o jogo.
 
-**Para mudar a sequência**, edite `CT.TEMPO` em `js/data.js`. Há uma linha para cada quantidade de prédios concluídos, com `hora`, `estacao` e `clima`. Os climas disponíveis ficam em `CT.CLIMAS`, onde também dá para ajustar a quantidade de nuvens e de chuva. A duração da transição fica em `CT.CONFIG.duracaoTransicaoTempo`.
+**Para mudar a sequência**, edite `CT.TEMPO` em `public/js/data.js`. Há uma linha para cada quantidade de prédios concluídos, com `hora`, `estacao` e `clima`. Os climas disponíveis ficam em `CT.CLIMAS`, onde também dá para ajustar a quantidade de nuvens e de chuva. A duração da transição fica em `CT.CONFIG.duracaoTransicaoTempo`.
 
 Para testar sem jogar, abra o console (F12) e digite, por exemplo, `CT.debug.tempo(4)` para ver a chuva forte, `CT.debug.tempo(8)` para a noite ou `CT.debug.tempo("vitoria")`.
 
@@ -174,15 +180,15 @@ Os personagens têm esqueleto (rig) e animações: parado, andar, correr, acenar
 | Personagens masculinos e pedestres | `worker.glb` | *Worker*, do **Ultimate Animated Character Pack** de **Quaternius**, **domínio público (CC0)**. Pele, cabelo, camisa e calça recebem cores próprias de cada personagem. |
 | Pedestres | `adventurer.glb` | *Adventurer*, de **Quaternius**, **domínio público (CC0)**. |
 | Animações das protagonistas | `xbot.glb` | *X Bot* do **Mixamo**. Não aparece no jogo: fornece as animações de parado, andar, correr, concordar e negar, adaptadas ao esqueleto de todos os protagonistas (o jogo corrige automaticamente a diferença entre a pose T do X Bot e a pose A dos avatares). |
-| Carros, postes, semáforos, bancos, hidrantes, caçambas e lojas | `car_*.glb`, `streetlight.glb` etc. | **KayKit City Builder Bits**, de Kay Lousberg, **domínio público (CC0)**. Ver `assets/modelos/LICENCA-KayKit-CC0.txt`. |
+| Carros, postes, semáforos, bancos, hidrantes, caçambas e lojas | `car_*.glb`, `streetlight.glb` etc. | **KayKit City Builder Bits**, de Kay Lousberg, **domínio público (CC0)**. Ver `public/assets/modelos/LICENCA-KayKit-CC0.txt`. |
 
-**De onde vieram os modelos?** O ambiente em que o jogo foi montado não tinha acesso direto ao Mixamo, ao Sketchfab nem ao Poly Pizza. Os modelos vieram de cópias com licença conhecida, obtidas pelo GitHub e pelo npm. Os da Quaternius são os mesmos que ele publica no Poly Pizza como domínio público; veja `assets/modelos/NOTICE-netforge-CC0.txt`. A estrutura já está pronta para receber outros modelos dessas bibliotecas.
+**De onde vieram os modelos?** O ambiente em que o jogo foi montado não tinha acesso direto ao Mixamo, ao Sketchfab nem ao Poly Pizza. Os modelos vieram de cópias com licença conhecida, obtidas pelo GitHub e pelo npm. Os da Quaternius são os mesmos que ele publica no Poly Pizza como domínio público; veja `public/assets/modelos/NOTICE-netforge-CC0.txt`. A estrutura já está pronta para receber outros modelos dessas bibliotecas.
 
 ### Variedade dos personagens
 
 Cada NPC tem modelo, tom de pele, cor de cabelo, roupa, altura, porte físico e acessório próprios, definidos em `CT.PREDIOS` (campos `modelo`, `pele`, `cabelo`, `camisa`, `calca`, `altura`, `corpo`, `acessorio`). Acessórios disponíveis: `oculos`, `headset`, `capacete`, `chapeu`, `bigode`, `gravata` e `cracha`.
 
-Os pedestres são sorteados com a mesma variedade, mas são sempre os mesmos a cada partida. As listas de cores ficam em `js/world.js`, no trecho `PED`.
+Os pedestres são sorteados com a mesma variedade, mas são sempre os mesmos a cada partida. As listas de cores ficam em `public/js/world.js`, no trecho `PED`.
 
 Personagens sem animação própria de "não" ou de aceno fazem esses gestos de forma procedural: balançam a cabeça ou acenam com o braço.
 
@@ -191,9 +197,9 @@ Personagens sem animação própria de "não" ou de aceno fazem esses gestos de 
 1. **Baixe o modelo** em `.glb`.
    - **Mixamo:** escolha o personagem, clique em *Download*, formato *FBX Binary*, *With Skin*. Converta para `.glb` (por exemplo, no Blender: *File → Import → FBX* e depois *File → Export → glTF 2.0 (.glb)*).
    - **Sketchfab ou Poly Pizza:** baixe direto em *glTF / GLB*. Confira se a licença é CC0 ou CC-BY e anote o autor para os créditos.
-2. **Copie o `.glb`** para `assets/modelos/originais/`.
-3. **Gere a versão embutida** abrindo `ferramentas/embutir-modelo.html` no navegador. Escolha o `.glb` e salve o `.js` gerado em `assets/modelos/js/`. Quem tiver Node.js pode rodar `node ferramentas/embutir-modelos.js`, que converte todos de uma vez.
-4. **Atualize `CT.MODELOS`** em `js/data.js` com o nome do arquivo, por exemplo `masculino: { arquivo: "remy.glb", ... }`.
+2. **Copie o `.glb`** para `public/assets/modelos/originais/`.
+3. **Gere a versão embutida** abrindo `ferramentas/embutir-modelo.html` no navegador. Escolha o `.glb` e salve o `.js` gerado em `public/assets/modelos/js/`. Quem tiver Node.js pode rodar `node ferramentas/embutir-modelos.js`, que converte todos de uma vez.
+4. **Atualize `CT.MODELOS`** em `public/js/data.js` com o nome do arquivo, por exemplo `masculino: { arquivo: "remy.glb", ... }`.
 
 Personagens do Mixamo usam o mesmo esqueleto, então recebem automaticamente as animações já existentes. Para dar a um NPC o modelo masculino ou o feminino, altere o campo `modelo` dele em `CT.PREDIOS`.
 
@@ -201,7 +207,7 @@ Se um arquivo de modelo faltar ou estiver com defeito, o jogo não trava. Ele us
 
 ## Como alterar perguntas e textos
 
-**Todo o conteúdo está em um único arquivo: `js/data.js`.** Abra-o no Bloco de Notas ou no VS Code. Não é preciso mexer no resto do código.
+**Todo o conteúdo está em um único arquivo: `public/js/data.js`.** Abra-o no Bloco de Notas ou no VS Code. Não é preciso mexer no resto do código.
 
 Em cada prédio é possível alterar:
 
@@ -228,7 +234,7 @@ Depois de salvar, basta recarregar a página (F5).
 
 ## Logotipos
 
-Os logos oficiais ficam em `assets/logos/`:
+Os logos oficiais ficam em `public/assets/logos/`:
 
 | Arquivo | Onde aparece |
 |---|---|
@@ -241,26 +247,26 @@ Os logos aparecem sobre placas brancas, para manter as cores originais legíveis
 
 ### Outdoors na cidade
 
-Há **14 outdoors** no alto dos prédios que cercam os bairros, de preferência no fim das ruas (quem anda pela rua vê o outdoor de frente, lá no alto). Cada um mostra um logo, ou os quatro juntos, sobre fundo branco; nas fileiras internas o outdoor tem duas faces. À noite eles acendem junto com as janelas. A quantidade e a ordem dos logos ficam em `CT.OUTDOORS`, no arquivo `js/data.js`.
+Há **14 outdoors** no alto dos prédios que cercam os bairros, de preferência no fim das ruas (quem anda pela rua vê o outdoor de frente, lá no alto). Cada um mostra um logo, ou os quatro juntos, sobre fundo branco; nas fileiras internas o outdoor tem duas faces. À noite eles acendem junto com as janelas. A quantidade e a ordem dos logos ficam em `CT.OUTDOORS`, no arquivo `public/js/data.js`.
 
-Para os logos virarem textura mesmo com o jogo aberto direto do computador, eles também ficam embutidos em `assets/logos/js/logos.js`. **Se trocar algum PNG**, rode `node ferramentas/embutir-modelos.js` para atualizar esse arquivo.
+Para os logos virarem textura mesmo com o jogo aberto direto do computador, eles também ficam embutidos em `public/assets/logos/js/logos.js`. **Se trocar algum PNG**, rode `node ferramentas/embutir-modelos.js` para atualizar esse arquivo.
 
-**Para trocar ou acrescentar um logo**, substitua o arquivo PNG (de preferência com fundo transparente) ou edite `logoImagem` e `logosApoio` em `CT.CONFIG`, no arquivo `js/data.js`. A ordem no rodapé é a ordem dessa lista, e o `id` de cada logo permite ajustar o tamanho dele no CSS (classe `logo-<id>`).
+**Para trocar ou acrescentar um logo**, substitua o arquivo PNG (de preferência com fundo transparente) ou edite `logoImagem` e `logosApoio` em `CT.CONFIG`, no arquivo `public/js/data.js`. A ordem no rodapé é a ordem dessa lista, e o `id` de cada logo permite ajustar o tamanho dele no CSS (classe `logo-<id>`).
 
 ## Prédio 1: a sede da Prefeitura do Jaboatão
 
-O prédio 1 (Portal da Transparência) é um modelo da sede da Prefeitura do Jaboatão dos Guararapes, feito por código a partir de uma foto da fachada (`ferramentas/prefeitura/foto-prefeitura.jpg`). O modelo fica no arquivo `js/prefeitura.js` e é ativado por `modelo3d: "prefeitura"` no primeiro item de `CT.PREDIOS` (`js/data.js`).
+O prédio 1 (Portal da Transparência) é um modelo da sede da Prefeitura do Jaboatão dos Guararapes, feito por código a partir de uma foto da fachada (`ferramentas/prefeitura/foto-prefeitura.jpg`). O modelo fica no arquivo `public/js/prefeitura.js` e é ativado por `modelo3d: "prefeitura"` no primeiro item de `CT.PREDIOS` (`public/js/data.js`).
 
 - **Fachada:** prédio longo e baixo, com painéis azuis e o telhado de fibrocimento aparecendo por trás.
 - **Lado esquerdo:** pano de vidro alto e canteiro com palmeiras e dracenas.
 - **Entrada:** vidro com marquise, vasos de planta, patamar, escada com corrimãos de inox e rampa com guarda-corpo branco.
-- **Lado direito:** duas janelas e o logo da Prefeitura, feito a partir de `assets/logos/prefeitura-jaboatao.png`, com o coração contornado de branco e as letras brancas.
-- **Bandeiras:** três mastros com as bandeiras de Pernambuco, do Brasil e do Jaboatão, nessa ordem para quem olha a fachada, balançando ao vento. Elas são desenhadas por código em `js/prefeitura.js` (trecho `FLAG`).
+- **Lado direito:** duas janelas e o logo da Prefeitura, feito a partir de `public/assets/logos/prefeitura-jaboatao.png`, com o coração contornado de branco e as letras brancas.
+- **Bandeiras:** três mastros com as bandeiras de Pernambuco, do Brasil e do Jaboatão, nessa ordem para quem olha a fachada, balançando ao vento. Elas são desenhadas por código em `public/js/prefeitura.js` (trecho `FLAG`).
 - **Placa:** uma placa com o número 1 junto à calçada ajuda a localizar o prédio.
 
 ## Servidores dos prédios: olhar e gestos
 
-- **Olhar:** dentro dos prédios, o servidor acompanha o jogador: em pé, vira o corpo para ele (até cerca de 70° para cada lado); sentado (o Prefeito), vira a cabeça e um pouco o tronco (`api.update` em `js/interiors.js` e `ch.olharPara` em `js/models.js`).
+- **Olhar:** dentro dos prédios, o servidor acompanha o jogador: em pé, vira o corpo para ele (até cerca de 70° para cada lado); sentado (o Prefeito), vira a cabeça e um pouco o tronco (`api.update` em `public/js/interiors.js` e `ch.olharPara` em `public/js/models.js`).
 - **Gestos sem acúmulo:** os ossos mexidos por código (cabeça, tronco, braços, mãos e pernas) voltam à pose de repouso antes de cada quadro. Antes, nos homens (modelo Worker, cujo "parado" não anima a cabeça), o "não" com a cabeça se somava a cada quadro e a cabeça girava para posições impossíveis.
 - **Aceno:** a mão fica aberta com a palma para a frente também nos modelos sem ossos de dedos (o Worker).
 
@@ -268,7 +274,7 @@ O prédio 1 (Portal da Transparência) é um modelo da sede da Prefeitura do Jab
 
 Uma das lojas da cidade (no lugar da antiga "Papelaria") é a **Bia Festas**: dá para entrar, mas ela não tem missão, por isso não tem o anel de chegada nem a seta apontando para ela. A única pista são os cachos de balões na fachada; quem chega à porta vê "PRESSIONE ESPAÇO PARA ENTRAR NA BIA FESTAS".
 
-- **O salão** (`js/casa-festas.js`):
+- **O salão** (`public/js/casa-festas.js`):
   - pista de dança 7×7 com ladrilhos que acendem no ritmo da música;
   - globo espelhado girando e três refletores coloridos que varrem a pista;
   - letreiro com lâmpadas piscando e bandeirinhas no teto;
@@ -276,36 +282,36 @@ Uma das lojas da cidade (no lugar da antiga "Papelaria") é a **Bia Festas**: d�
   - mesa com bolo de três andares (velinhas acesas), docinhos e copos;
   - presentes, duas caixas de som que "batem" com a música e confete caindo sem parar.
 - **O dinossauro:** uma pessoa com fantasia inflável de tiranossauro rex, laranja com listras marrons nas costas, na cabeça e na cauda (aparecem os tênis de quem está dentro). Ele dança no meio da pista: pula no ritmo, balança o corpo, mexe a cabeça, abre a boca, sacode os bracinhos, abana a cauda, dá passinhos e, a cada 16 batidas, uma voltinha completa.
-- **Os convidados:** sete pessoas em volta da pista, de frente para o dinossauro, dançando a mesma coreografia que ele e no mesmo compasso (modo `dance`, feito por código em `js/models.js`, com o relógio do dinossauro): pulinhos, corpo balançando, passinhos, bracinhos de tiranossauro e a voltinha a cada 16 batidas. Metade usa chapéu de festa. (O modo `clap`, de bater palmas, continua disponível.)
-- **A Bia, organizadora da festa:** fica ao lado da mesa do bolo, feliz e de braços cruzados, vendo a pista. Tem a exclamação flutuante em cima da cabeça (como o Seu Lima) e vira para o jogador quando ele chega perto. Perto dela aparece "PRESSIONE ESPAÇO PARA CONVERSAR COM A BIA", e ela diz "Estava com saudades de organizar uma festa!". A fala fica em `CT.BIA` (`js/data.js`), e cada item de `falas` vira uma página. O modelo (`bia.glb`) foi feito a partir de um desenho da equipe por `ferramentas/personagem-desenho/gerar_bia.py`: cabelo castanho-escuro liso e comprido, sorriso de lado com batom marrom, brincos dourados, blazer xadrez marrom, blusa preta, calça reta escura e sapato preto de salto. Os braços cruzados são uma pose feita por código (`ch.bracosCruzados` em `js/models.js`).
+- **Os convidados:** sete pessoas em volta da pista, de frente para o dinossauro, dançando a mesma coreografia que ele e no mesmo compasso (modo `dance`, feito por código em `public/js/models.js`, com o relógio do dinossauro): pulinhos, corpo balançando, passinhos, bracinhos de tiranossauro e a voltinha a cada 16 batidas. Metade usa chapéu de festa. (O modo `clap`, de bater palmas, continua disponível.)
+- **A Bia, organizadora da festa:** fica ao lado da mesa do bolo, feliz e de braços cruzados, vendo a pista. Tem a exclamação flutuante em cima da cabeça (como o Seu Lima) e vira para o jogador quando ele chega perto. Perto dela aparece "PRESSIONE ESPAÇO PARA CONVERSAR COM A BIA", e ela diz "Estava com saudades de organizar uma festa!". A fala fica em `CT.BIA` (`public/js/data.js`), e cada item de `falas` vira uma página. O modelo (`bia.glb`) foi feito a partir de um desenho da equipe por `ferramentas/personagem-desenho/gerar_bia.py`: cabelo castanho-escuro liso e comprido, sorriso de lado com batom marrom, brincos dourados, blazer xadrez marrom, blusa preta, calça reta escura e sapato preto de salto. Os braços cruzados são uma pose feita por código (`ch.bracosCruzados` em `public/js/models.js`).
 - **Dançar junto:** perto do dinossauro aparece "PRESSIONE ESPAÇO PARA DANÇAR COM O DINOSSAURO"; o personagem vira para ele e dança a mesma coreografia. ESPAÇO de novo, ou andar, faz parar.
 - **A parede da entrada:** porta dupla roxa com batente dourado, placa luminosa de SAÍDA e balões; a câmera fica sempre do lado de dentro.
-- **Música:** ao entrar toca a música enviada pela equipe, `assets/audio/festa.mp3` (`CT.CONFIG.musicas.festa`; ainda sem crédito, a pedido da equipe). Ao sair, volta a música da cidade. A dança e as luzes seguem o andamento da música (120 batidas por minuto, `BPM` em `js/casa-festas.js`).
+- **Música:** ao entrar toca a música enviada pela equipe, `public/assets/audio/festa.mp3` (`CT.CONFIG.musicas.festa`; ainda sem crédito, a pedido da equipe). Ao sair, volta a música da cidade. A dança e as luzes seguem o andamento da música (120 batidas por minuto, `BPM` em `public/js/casa-festas.js`).
 - **Para sair:** volte até a porta (tapete "SAÍDA") e aperte ESPAÇO.
 
 ## Prédio 3: a Ouvidoria Geral
 
-O prédio 3 (Ouvidoria) é um modelo da Ouvidoria Geral do Jaboatão dos Guararapes, feito por código a partir de uma foto da fachada (`ferramentas/ouvidoria/foto-ouvidoria.jpg`). O modelo fica no arquivo `js/ouvidoria.js` e é ativado por `modelo3d: "ouvidoria"` no item da Ouvidoria em `CT.PREDIOS` (`js/data.js`). A pessoa e a escada de alumínio que aparecem na foto ficaram de fora. As medidas saíram da foto (porta de cerca de 0,9 m × 2,1 m) e tudo foi ampliado 1,8× para combinar com a escala dos outros prédios.
+O prédio 3 (Ouvidoria) é um modelo da Ouvidoria Geral do Jaboatão dos Guararapes, feito por código a partir de uma foto da fachada (`ferramentas/ouvidoria/foto-ouvidoria.jpg`). O modelo fica no arquivo `public/js/ouvidoria.js` e é ativado por `modelo3d: "ouvidoria"` no item da Ouvidoria em `CT.PREDIOS` (`public/js/data.js`). A pessoa e a escada de alumínio que aparecem na foto ficaram de fora. As medidas saíram da foto (porta de cerca de 0,9 m × 2,1 m) e tudo foi ampliado 1,8× para combinar com a escala dos outros prédios.
 
 - **Fachada:** prédio térreo de paredes brancas, com escorridos e sujeira perto do chão, e a platibanda azul com um pequeno beiral.
-- **Letreiro luminoso:** "OUVIDORIA GERAL" com o logo da Prefeitura (coração em cima e o nome embaixo, a partir de `assets/logos/prefeitura-jaboatao.png`), o filete verde e a faixa de formas coloridas no canto; desenhado em canvas e aceso também à noite. Embaixo, a luminária fluorescente.
-- **Porta:** porta de vidro com o cartaz "Ouvidoria — Queremos ouvir você!", recortado da própria foto (`assets/texturas/ouvidoria-porta.jpg`). Ao lado, a grade de ferro aberta encostada na parede.
+- **Letreiro luminoso:** "OUVIDORIA GERAL" com o logo da Prefeitura (coração em cima e o nome embaixo, a partir de `public/assets/logos/prefeitura-jaboatao.png`), o filete verde e a faixa de formas coloridas no canto; desenhado em canvas e aceso também à noite. Embaixo, a luminária fluorescente.
+- **Porta:** porta de vidro com o cartaz "Ouvidoria — Queremos ouvir você!", recortado da própria foto (`public/assets/texturas/ouvidoria-porta.jpg`). Ao lado, a grade de ferro aberta encostada na parede.
 - **Entrada:** tapete preto, canteiros de cascalho com espadas-de-são-jorge (meio-fio azul à esquerda), patamar e escadaria de concreto gasto.
 - **Placa:** uma placa com o número 3 junto à calçada ajuda a localizar o prédio.
 
-Para a textura funcionar mesmo com o jogo aberto direto do computador, ela também fica embutida em `assets/texturas/js/texturas.js`. Se trocar a foto, rode `python3 ferramentas/ouvidoria/gerar_texturas.py` para refazer o recorte e esse arquivo.
+Para a textura funcionar mesmo com o jogo aberto direto do computador, ela também fica embutida em `public/assets/texturas/js/texturas.js`. Se trocar a foto, rode `python3 ferramentas/ouvidoria/gerar_texturas.py` para refazer o recorte e esse arquivo.
 
 ## O Prefeito
 
-O **Prefeito** (modelo `prefeito`, feito a partir do desenho da equipe) é quem atende no prédio 1 (Portal da Transparência), no lugar da Ana Clara. Em vez do balcão, a sala dele tem uma **mesa de gabinete** de madeira escura (`mesaChefe` em `js/interiors.js`, ligada pelo campo `mesaChefe: true` do `npc`): tampo com couro verde, placa de latão na frente com “Prefeito - Portal da Transparência” (campo `placa`), plaquinha “PREFEITO”, luminária de cúpula verde, globo que gira, porta-canetas, pastas, xícara de café, porta-retrato e mini bandeiras do Brasil e de Pernambuco; atrás, cadeira de couro de espaldar alto. Ele fica **sentado** (`npc.sentado`, pose montada em `js/models.js`: quadril baixa até o assento, coxas para a frente, canelas na vertical e antebraços apoiados na mesa); a altura do assento vem das medidas do próprio modelo. Os campos `chamado` (“o Prefeito”) e `local` (“na mesa dele”) são usados nos avisos, como “Converse com o Prefeito na mesa dele”.
+O **Prefeito** (modelo `prefeito`, feito a partir do desenho da equipe) é quem atende no prédio 1 (Portal da Transparência), no lugar da Ana Clara. Em vez do balcão, a sala dele tem uma **mesa de gabinete** de madeira escura (`mesaChefe` em `public/js/interiors.js`, ligada pelo campo `mesaChefe: true` do `npc`): tampo com couro verde, placa de latão na frente com “Prefeito - Portal da Transparência” (campo `placa`), plaquinha “PREFEITO”, luminária de cúpula verde, globo que gira, porta-canetas, pastas, xícara de café, porta-retrato e mini bandeiras do Brasil e de Pernambuco; atrás, cadeira de couro de espaldar alto. Ele fica **sentado** (`npc.sentado`, pose montada em `public/js/models.js`: quadril baixa até o assento, coxas para a frente, canelas na vertical e antebraços apoiados na mesa); a altura do assento vem das medidas do próprio modelo. Os campos `chamado` (“o Prefeito”) e `local` (“na mesa dele”) são usados nos avisos, como “Converse com o Prefeito na mesa dele”.
 
 ## Seu Lima, o guarda do pórtico
 
-Logo no início, ao lado do pórtico "Bem-vindo à Jornada da Transparência", fica o **Seu Lima**, guarda municipal. Ele se vira para o jogador e acena de tempos em tempos, com a mão aberta, como na vida real (o mesmo aceno vale para todos os personagens que acenam no jogo). Chegando perto dele e apertando **ESPAÇO**, ele bate continência e recebe o jogador com um "Bom dia, meu comandante!" ou "Bom dia, minha comandante!" (e "bem-vindo" ou "bem-vinda"), conforme o personagem escolhido e conta, em cinco falas, a história do jogo: o Corrupson, os 8 prédios, os portões, o ranking e a Torre da Transparência. Uma **exclamação amarela flutuante** acima da cabeça dele indica que dá para conversar; ela some durante a conversa e volta depois. Conversar com ele é opcional e não conta tempo de pergunta. As falas ficam em `CT.SEU_LIMA`, no arquivo `js/data.js`.
+Logo no início, ao lado do pórtico "Bem-vindo à Jornada da Transparência", fica o **Seu Lima**, guarda municipal. Ele se vira para o jogador e acena de tempos em tempos, com a mão aberta, como na vida real (o mesmo aceno vale para todos os personagens que acenam no jogo). Chegando perto dele e apertando **ESPAÇO**, ele bate continência e recebe o jogador com um "Bom dia, meu comandante!" ou "Bom dia, minha comandante!" (e "bem-vindo" ou "bem-vinda"), conforme o personagem escolhido e conta, em cinco falas, a história do jogo: o Corrupson, os 8 prédios, os portões, o ranking e a Torre da Transparência. Uma **exclamação amarela flutuante** acima da cabeça dele indica que dá para conversar; ela some durante a conversa e volta depois. Conversar com ele é opcional e não conta tempo de pergunta. As falas ficam em `CT.SEU_LIMA`, no arquivo `public/js/data.js`.
 
 ## Corrupson, o chefe final
 
-O **Corrupson**, monstro peludo criado a partir de um desenho da equipe, é o chefe final e espera o jogador na Torre da Transparência. Ele tem cerca de 5 m de altura (o dobro da primeira versão; ajuste em `altura` do modelo `corrupson`, no arquivo `js/data.js`) e se mexe com gestos próprios, feitos por código sobre as animações do RobotExpressive: **furioso**, pula e sacode os braços acima da cabeça (a cada três pulos, uma pausa batendo os punhos no ar); quando o jogador **erra**, comemora pulando, socando o ar e rebolando de deboche; quando o jogador **acerta**, sente o golpe (tranco para trás, braços para o alto, cabeça tombada) e depois balança a cabeça dizendo "não". No último acerto, cai derrotado e vira fumaça. Os gestos ficam em `bossGestures`, no arquivo `js/models.js` (ativados por `gestosChefe: true` no modelo). O nome e as falas ficam em `CT.BOSS`, no arquivo `js/data.js`.
+O **Corrupson**, monstro peludo criado a partir de um desenho da equipe, é o chefe final e espera o jogador na Torre da Transparência. Ele tem cerca de 5 m de altura (o dobro da primeira versão; ajuste em `altura` do modelo `corrupson`, no arquivo `public/js/data.js`) e se mexe com gestos próprios, feitos por código sobre as animações do RobotExpressive: **furioso**, pula e sacode os braços acima da cabeça (a cada três pulos, uma pausa batendo os punhos no ar); quando o jogador **erra**, comemora pulando, socando o ar e rebolando de deboche; quando o jogador **acerta**, sente o golpe (tranco para trás, braços para o alto, cabeça tombada) e depois balança a cabeça dizendo "não". No último acerto, cai derrotado e vira fumaça. Os gestos ficam em `bossGestures`, no arquivo `public/js/models.js` (ativados por `gestosChefe: true` no modelo). O nome e as falas ficam em `CT.BOSS`, no arquivo `public/js/data.js`.
 
 ## Abertura
 
@@ -313,7 +319,7 @@ Antes do menu principal aparece uma abertura: tela branca em que o logo do Ctrl 
 
 - **Pular:** tecla **ESPAÇO** (não há aviso na tela). Durante a abertura, as outras teclas e cliques não chegam ao menu.
 - **Som bloqueado pelo navegador:** navegadores só deixam uma página tocar som depois de um clique ou tecla. Quando o navegador bloqueia, a tela branca mostra apenas "Clique ou pressione qualquer tecla para começar"; esse primeiro gesto inicia a abertura já com som e libera a música do menu em seguida. Num totem, dá para evitar esse passo abrindo o Chrome com a opção `--autoplay-policy=no-user-gesture-required` (por exemplo, num atalho junto com `--kiosk`).
-- **Ajustes:** `abertura` em `CT.CONFIG` (`js/data.js`): ligar/desligar (`ativa`), arquivo do som, volume e duração. Visual em `css/style.css` (seção ABERTURA) e lógica em `js/intro.js`.
+- **Ajustes:** `abertura` em `CT.CONFIG` (`public/js/data.js`): ligar/desligar (`ativa`), arquivo do som, volume e duração. Visual em `app/style.css` (seção ABERTURA) e lógica em `public/js/intro.js`.
 
 ## Músicas
 
@@ -329,48 +335,58 @@ O jogo tem três músicas, todas gratuitas e de uso livre. Só uma toca por vez,
 - Ao enfrentar o Corrupson, ela dá lugar à música épica. Se o jogador sair da batalha antes de vencer, a música da cidade volta. Na vitória, a música para durante a fanfarra e a música da cidade volta na tela de resultado.
 - A música do menu começa quando a abertura termina. Os navegadores não deixam uma página tocar som antes de alguma interação; se for o caso, a própria abertura pede um clique ou tecla (veja **Abertura**).
 - **Ligar e desligar:** o botão no canto superior direito da tela inicial e a opção **MÚSICA** do menu de pausa (ESC) ligam e desligam só as músicas. O navegador lembra a escolha. O botão de som do jogo silencia tudo.
-- **Para trocar uma música ou ajustar o volume:** coloque o `.mp3` em `assets/audio/` e edite `musicas` em `CT.CONFIG` (`js/data.js`): arquivo, título, autor e volume (0 a 1). Lembre de atualizar também `CT.CREDITOS`.
-- Origem e licença de cada faixa: `assets/audio/LICENCAS-MUSICAS.txt`.
+- **Para trocar uma música ou ajustar o volume:** coloque o `.mp3` em `public/assets/audio/` e edite `musicas` em `CT.CONFIG` (`public/js/data.js`): arquivo, título, autor e volume (0 a 1). Lembre de atualizar também `CT.CREDITOS`.
+- Origem e licença de cada faixa: `public/assets/audio/LICENCAS-MUSICAS.txt`.
 
 ## Estrutura do projeto
 
 ```
 jornada-transparencia/
-├── index.html          página principal
 ├── LEIA-ME.md          este arquivo
-├── css/
+├── package.json        dependências e comandos (npm run dev / build / start)
+├── next.config.mjs     configuração do Next.js (site estático em out/)
+├── .github/workflows/deploy.yml  publicação automática no GitHub Pages
+├── app/                página Next.js
+│   ├── layout.jsx      <head>: título, ícones, manifest, viewport
+│   ├── page.jsx        estrutura HTML da interface (menus, HUD, diálogos)
+│   ├── GameLoader.jsx  carrega os scripts do jogo, na ordem
 │   ├── style.css       visual da interface
-│   └── fonts.css       fontes locais
-├── fonts/              fontes Bricolage Grotesque e Figtree (licença OFL)
-├── vendor/
-│   ├── three.min.js    biblioteca Three.js r147 (licença MIT)
-│   ├── GLTFLoader.js   leitor de modelos .glb (Three.js)
-│   └── SkeletonUtils.js cópia de personagens com esqueleto (Three.js)
+│   ├── fonts.css       fontes locais
+│   └── fonts/          fontes Bricolage Grotesque e Figtree (licença OFL)
 ├── ferramentas/
 │   ├── embutir-modelo.html  converte .glb em .js (no navegador)
 │   ├── embutir-modelos.js   mesma coisa, via Node.js (e embute os logos dos outdoors)
 │   └── personagem-desenho/  scripts que geraram Ana, Pricylla, Caio, Paulo, Ana Beatriz, Lorena, o Prefeito, Seu Antônio e Seu Lima a partir dos desenhos e da foto
-├── assets/
-│   ├── audio/      músicas e som da abertura (MP3) e as licenças deles
-│   ├── logos/      logos da Prefeitura, da CGM, do CRI e do Ctrl Lab (e js/logos.js, embutidos)
-│   ├── texturas/   recortes de fotos usados como textura (e js/texturas.js, embutidos)
-│   └── modelos/
-│       ├── originais/  arquivos .glb (personagens e objetos)
-│       └── js/         os mesmos modelos embutidos em .js
-└── js/
-    ├── data.js         CONTEÚDO: perguntas, personagens, textos, configurações
-    ├── utils.js        texturas, colisões, sons sintetizados
-    ├── intro.js        abertura (logo do Ctrl Lab + Games Institucionais) antes do menu
-    ├── characters.js   fábricas de personagens + substitutos provisórios
-    ├── models.js       carrega os .glb, redireciona animações, recolore roupas
-    ├── atmosphere.js   tempo, estações, clima, chuva, noite
-    ├── world.js        cidade, prédios, portões e torre do chefe final
-    ├── interiors.js    ambientes internos de cada prédio
-    ├── ranking.js      ranking das partidas (Firebase ou navegador)
-    ├── touch.js        controles de toque (celular e tablet) e troca automática
-    ├── ui.js           painel, minimapa, diálogos e tela de vitória
-    └── game.js         lógica do jogo: estados, progressão, câmera
+└── public/             arquivos servidos como estão (o jogo em si)
+    ├── manifest.webmanifest  instalação na tela inicial (celular/tablet)
+    ├── vendor/
+    │   ├── three.min.js    biblioteca Three.js r147 (licença MIT)
+    │   ├── GLTFLoader.js   leitor de modelos .glb (Three.js)
+    │   └── SkeletonUtils.js cópia de personagens com esqueleto (Three.js)
+    ├── assets/
+    │   ├── audio/      músicas e som da abertura (MP3) e as licenças deles
+    │   ├── icones/     ícones do jogo (aba e tela inicial)
+    │   ├── logos/      logos da Prefeitura, da CGM, do CRI e do Ctrl Lab (e js/logos.js, embutidos)
+    │   ├── texturas/   recortes de fotos usados como textura (e js/texturas.js, embutidos)
+    │   └── modelos/
+    │       ├── originais/  arquivos .glb (personagens e objetos)
+    │       └── js/         os mesmos modelos embutidos em .js
+    └── js/
+        ├── data.js         CONTEÚDO: perguntas, personagens, textos, configurações
+        ├── utils.js        texturas, colisões, sons sintetizados
+        ├── intro.js        abertura (logo do Ctrl Lab + Games Institucionais) antes do menu
+        ├── characters.js   fábricas de personagens + substitutos provisórios
+        ├── models.js       carrega os .glb, redireciona animações, recolore roupas
+        ├── atmosphere.js   tempo, estações, clima, chuva, noite
+        ├── world.js        cidade, prédios, portões e torre do chefe final
+        ├── interiors.js    ambientes internos de cada prédio
+        ├── ranking.js      ranking das partidas (Firebase ou navegador)
+        ├── touch.js        controles de toque (celular e tablet) e troca automática
+        ├── ui.js           painel, minimapa, diálogos e tela de vitória
+        └── game.js         lógica do jogo: estados, progressão, câmera
 ```
+
+Novos scripts do jogo vão em `public/js/` e precisam entrar na lista `SCRIPTS` de `app/GameLoader.jsx`, na posição certa (a ordem importa). Elementos novos da interface vão em `app/page.jsx`.
 
 ## Ranking compartilhado (Firebase)
 
@@ -380,19 +396,19 @@ Configuração feita uma vez, em uns 10 minutos, com uma conta Google. O plano g
 2. No menu **Criação → Firestore Database**, clique em **Criar banco de dados**. Escolha a região `southamerica-east1 (São Paulo)` e o **modo de produção**.
 3. Na aba **Regras** do Firestore, apague o conteúdo, cole o arquivo [`firestore.rules`](firestore.rules) inteiro e clique em **Publicar**. As regras deixam qualquer jogador ler o ranking e registrar partidas com dados plausíveis, mas ninguém altera nem apaga nada pelo jogo.
 4. Na página inicial do projeto, clique no ícone **Web** (`</>`) para registrar um app (nome livre; não marque Hosting). Aparece um bloco `firebaseConfig`.
-5. Copie `apiKey`, `authDomain`, `projectId` e `appId` desse bloco para `rankingOnline.firebase` em `js/data.js` e publique o jogo de novo no GitHub Pages.
+5. Copie `apiKey`, `authDomain`, `projectId` e `appId` desse bloco para `rankingOnline.firebase` em `public/js/data.js` e publique o jogo de novo no GitHub Pages (basta enviar a alteração para a branch `main`).
 
 A `apiKey` do Firebase não é uma senha: ela só identifica o projeto e pode ficar no código público. Quem protege os dados são as regras do passo 3.
 
 - **Testes e dia do evento:** o nome da lista fica em `rankingOnline.colecao` (hoje `ranking-evento`). Para testar sem sujar o ranking do evento, use `ranking-teste` e, antes do evento, volte para `ranking-evento` (ou use outro nome começando com `ranking`). Cada nome é um ranking separado.
 - **Apagar partidas:** pelo console do Firebase, em **Firestore Database → Dados**, apague uma partida ou a coleção inteira.
-- **Abrindo o `index.html` direto do computador:** o ranking compartilhado também funciona, desde que haja internet. Sem internet, a partida fica guardada e é enviada depois.
+- **Jogando no computador (`npm run dev` ou `npm start`):** o ranking compartilhado também funciona, desde que haja internet. Sem internet, a partida fica guardada e é enviada depois.
 - Se o Firebase não carregar ou não estiver configurado, o jogo usa o ranking local automaticamente.
 - **Pontos extras da Bia Festas:** cada partida guarda também o campo `extra`, com os pontos ganhos na área secreta (achar o CtrlDino e dançar com ele, até 200). Esses pontos já estão somados no total. No ranking, quem ganhou esses pontos tem "🎉 Bônus Secreto" embaixo do total (passando o mouse, aparece quantos pontos foram). A tela de fim mostra "inclui +200 de Bônus Secreto", e a planilha CSV tem a coluna "Extras da Bia Festas". **Para o ranking online guardar esse campo, publique de novo o [`firestore.rules`](firestore.rules) atualizado** (passo 3). Enquanto as regras antigas estiverem publicadas, a partida é registrada normalmente, só que sem o campo `extra`.
 
 ## Dicas para o evento
 
-- **Desempenho:** em computadores mais simples, troque `sombras: true` por `sombras: false` em `js/data.js`. O ganho é grande. A chuva e as folhas são processadas pela placa de vídeo e foram limitadas para não pesar.
+- **Desempenho:** em computadores mais simples, troque `sombras: true` por `sombras: false` em `public/js/data.js`. O ganho é grande. A chuva e as folhas são processadas pela placa de vídeo e foram limitadas para não pesar.
 - **Carregamento:** na primeira abertura, o botão mostra "CARREGANDO MODELOS 3D…" por alguns segundos.
 - **Som:** os efeitos sonoros são gerados pelo próprio navegador. O botão no canto inferior direito liga e desliga o som. Se o navegador bloquear o som, a abertura pede um clique ou tecla; num totem, clique uma vez na tela antes de deixar o jogo para o público (ou use a opção do Chrome descrita em **Abertura**).
 - **Mouse e ponteiro:** na cidade e dentro dos prédios, o ponteiro do mouse fica escondido e preso à tela. Mover o mouse para os lados gira a personagem e a câmera acompanha por trás; mover para cima ou para baixo inclina o olhar: dá para olhar livremente para o céu (a câmera desce atrás da personagem e a vista fica livre para o alto) ou para o chão. Dentro dos prédios a câmera funciona igual (livre, com zoom na roda do mouse e C para recentrar), sem atravessar as paredes nem o teto da sala. Ele volta a aparecer nos diálogos, no mapa e nas telas com botões. Se a câmera não responder ao mouse, clique uma vez na tela do jogo. A tecla ESC também solta o ponteiro; isso é padrão do navegador. A sensibilidade fica em `CT.CONFIG.sensibilidadeMouse`.

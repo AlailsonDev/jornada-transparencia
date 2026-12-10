@@ -1413,4 +1413,7 @@ window.CT = window.CT || {};
   };
 })();
 
-window.addEventListener("DOMContentLoaded", () => CT.boot());
+// No Next.js os scripts são carregados depois da página pronta, então o
+// DOMContentLoaded já passou: nesse caso inicia direto.
+if (document.readyState === "loading") window.addEventListener("DOMContentLoaded", () => CT.boot());
+else CT.boot();
