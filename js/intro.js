@@ -1,5 +1,6 @@
 /* =====================================================================
- * ABERTURA — tela branca com o logo do Ctrl Lab e "Games Institucionais" surgindo
+ * ABERTURA — tela branca com o logo do Ctrl Lab, "Games Institucionais" e os logos
+ * da Prefeitura e da Controladoria surgindo
  * aos poucos, com o efeito sonoro de CT.CONFIG.abertura. Ao terminar,
  * some e revela o menu principal (onde a música tema começa).
  *

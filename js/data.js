@@ -35,7 +35,6 @@ CT.CONFIG = {
   logosApoio: [
     { id: "prefeitura-jaboatao", arquivo: "assets/logos/prefeitura-jaboatao.png", nome: "Prefeitura do Jaboatão dos Guararapes" },
     { id: "cgm", arquivo: "assets/logos/cgm.png", nome: "Controladoria Geral do Município" },
-    { id: "cri", arquivo: "assets/logos/cri.png", nome: "CRI – Comitê de Relações Institucionais" },
     { id: "ctrl-lab", arquivo: "assets/logos/ctrl-lab.png", nome: "Ctrl Lab – Inovação em Controle" },
   ],
 
@@ -43,7 +42,8 @@ CT.CONFIG = {
   // com transição suave entre elas. Para trocar uma faixa, coloque outro
   // .mp3 em assets/audio/ e ajuste o arquivo, o título e o autor aqui.
   // Volume de 0 a 1. Deixe arquivo: "" para desativar uma das músicas.
-  // Abertura antes do menu: tela branca com o logo do CRI e "Games Institucionais" surgindo,
+  // Abertura antes do menu: tela branca com o logo do Ctrl Lab, "Games Institucionais" e os logos
+  // da Prefeitura e da Controladoria surgindo,
   // com o efeito sonoro abaixo. ESPAÇO pula (sem aviso na tela).
   abertura: {
     ativa: true,
@@ -499,7 +499,7 @@ CT.MODELOS = {
     // sem "cor" mantém o pixel original (ex.: camisa branca, botões).
     // Personagens feitos a partir de desenhos enviados pela equipe
     // (ferramentas/personagem-desenho/): as cores já vêm prontas na textura.
-    // Ana Beatriz: Michelle (Mixamo) refeita a partir do desenho: cabelo preto liso preso em rabo de
+    // Ana (comunicadora digital, id "anabeatriz"): Michelle (Mixamo) refeita a partir do desenho: cabelo preto liso preso em rabo de
     // cavalo, óculos de armação rosa-clara, sorriso de lado, colar com pingente, casaco de oncinha e blusa preta.
     anaBeatriz: { arquivo: "ana-beatriz.glb", altura: 1.69, origem: "Mixamo — Michelle, adaptada a partir do desenho",
       cabeca: { abaixoDoTopo: 0.2, frente: 0.1 }, torso: { frente: 0.13, altura: 0.04, costas: 0.17 } },
@@ -509,13 +509,13 @@ CT.MODELOS = {
     bia: { arquivo: "bia.glb", altura: 1.66, origem: "Mixamo — Michelle, adaptada a partir do desenho",
       cabeca: { abaixoDoTopo: 0.2, frente: 0.1 }, torso: { frente: 0.13, altura: 0.04, costas: 0.17 } },
     // Seu Lima, guarda municipal do pórtico de boas-vindas (feito a partir de uma foto):
-    // o mesmo avatar do Caio, com sorriso largo, farda, boné de guarda e coturnos (tudo no arquivo).
+    // o mesmo avatar do José, com sorriso largo, farda, boné de guarda e coturnos (tudo no arquivo).
     // O Prefeito (desenho da equipe): calvo, óculos de armação fina, camisa social branca.
     prefeito: { arquivo: "prefeito.glb", altura: 1.74, origem: "Ready Player Me (Babylon.js), adaptado a partir do desenho",
       cabeca: { abaixoDoTopo: 0.14, frente: 0.1 }, torso: { frente: 0.13, altura: 0.02, costas: 0.16 } },
     guarda: { arquivo: "guarda-lima.glb", altura: 1.74, origem: "Ready Player Me (Babylon.js), adaptado a partir de uma foto",
       cabeca: { abaixoDoTopo: 0.16, frente: 0.1 }, torso: { frente: 0.13, altura: 0.02, costas: 0.16 } },
-    // Pricylla: Michelle (Mixamo) refeita a partir do desenho: cabelo preto liso e comprido, sem franja,
+    // Priscila: Michelle (Mixamo) refeita a partir do desenho: cabelo preto liso e comprido, sem franja,
     // blazer preto, camisa branca, calça social preta, sapato de salto, colar de coração e óculos gatinho.
     // Lorena (ouvidora, prédio 3): Michelle (Mixamo) refeita a partir do desenho: cabelo preto
     // ondulado e comprido, risca no meio e preso atrás das orelhas, brincos de pérolas e blusa
@@ -532,11 +532,11 @@ CT.MODELOS = {
     // degradê, argolas, camisa social listrada com decote em V, relógio e calça marrom com correntes.
     anaTrancas: { arquivo: "ana.glb", altura: 1.68, origem: "Mixamo — Michelle, adaptada a partir do desenho",
       cabeca: { abaixoDoTopo: 0.2, frente: 0.1 }, torso: { frente: 0.13, altura: 0.04, costas: 0.17 } },
-    // Caio: avatar Ready Player Me refeito a partir do desenho: barba cheia, cabelo com degradê,
+    // José (id "caio"): avatar Ready Player Me refeito a partir do desenho: barba cheia, cabelo com degradê,
     // sorriso com aparelho, camiseta vermelha de manga curta e corrente com crucifixo.
     caioBarba: { arquivo: "caio.glb", altura: 1.78, origem: "Ready Player Me (Babylon.js), adaptado a partir do desenho",
       cabeca: { abaixoDoTopo: 0.14, frente: 0.1 }, torso: { frente: 0.13, altura: 0.02, costas: 0.16 } },
-    // Seu Antônio: o avatar do Caio com sorriso leve, cabelo grisalho, rugas,
+    // Seu Antônio: o avatar do José com sorriso leve, cabelo grisalho, rugas,
     // camisa social azul-marinho e relógio.
     senhorCamisa: { arquivo: "senhor-camisa.glb", altura: 1.76, origem: "Ready Player Me (Babylon.js), adaptado a partir do desenho",
       cabeca: { abaixoDoTopo: 0.13, frente: 0.1 }, torso: { frente: 0.13, altura: 0.02, costas: 0.16 } },
@@ -592,16 +592,16 @@ CT.PERSONAGENS = [
   { id: "ana", nome: "Ana", genero: "f", papel: "Estudante de jornalismo",
     descricao: "Tranças nagô, argolas douradas e camisa listrada. Quer descobrir para onde vai cada centavo do dinheiro público.",
     modelo: "anaTrancas" },
-  { id: "helena", nome: "Pricylla", genero: "f", papel: "Professora de história",
+  { id: "helena", nome: "Priscila", genero: "f", papel: "Professora de história",
     descricao: "Blazer preto, camisa branca, salto e óculos gatinho: sempre elegante. Apaixonada por arquivos e documentos antigos: acredita que memória e transparência andam juntas.",
     modelo: "helenaCabelo" },
-  { id: "caio", nome: "Caio", genero: "m", papel: "Músico e líder comunitário",
+  { id: "caio", nome: "José", genero: "m", papel: "Músico e líder comunitário",
     descricao: "Barba cheia, sorriso de aparelho e corrente no peito. Organiza o bairro, acompanha cada obra da prefeitura e não desiste da resposta.",
     modelo: "caioBarba" },
   { id: "paulo", nome: "Paulo", genero: "m", papel: "Jornalista investigativo",
     descricao: "Terno azul, gravata vinho e sorriso confiante. Conhece cada licitação da cidade de cor e salteado.",
     modelo: "pauloTerno" },
-  { id: "anabeatriz", nome: "Ana Beatriz", genero: "f", papel: "Comunicadora digital",
+  { id: "anabeatriz", nome: "Ana", genero: "f", papel: "Comunicadora digital",
     descricao: "Rabo de cavalo, óculos de armação rosa, sorriso de canto e o casaco de oncinha que não tira por nada. Explica nas redes, em linguagem simples, tudo o que descobre nos portais de transparência.",
     modelo: "anaBeatriz" },
   { id: "antonio", nome: "Seu Antônio", genero: "m", papel: "Contador aposentado",
@@ -678,7 +678,7 @@ CT.BIA = {
 /* ---------------------------------------------------------------------
  * OUTDOORS NO ALTO DOS PRÉDIOS
  * Cada outdoor mostra um logo de CT.CONFIG.logosApoio (pelo id) ou "todos"
- * (os quatro lado a lado), sobre fundo branco. Eles se repetem em
+ * (todos lado a lado), sobre fundo branco. Eles se repetem em
  * sequência pelos prédios da cidade e acendem à noite.
  * ------------------------------------------------------------------- */
 CT.OUTDOORS = {
@@ -687,7 +687,6 @@ CT.OUTDOORS = {
     { logo: "todos" },
     { logo: "prefeitura-jaboatao" },
     { logo: "cgm" },
-    { logo: "cri" },
     { logo: "ctrl-lab" },
   ],
 };
@@ -700,7 +699,12 @@ CT.CREDITOS_AVISO = "Todos os recursos de terceiros usados neste jogo (músicas,
 
 // Cada linha: [título, texto] ou [título, [item, item, ...]]
 CT.CREDITOS = [
-  ["Realização", "Controladoria Geral do Município (CGM) e CRI – Comitê de Relações Institucionais · Dia da Transparência, 18 de novembro"],
+  ["Realização", [
+    "Programação e Direção Criativa: Alailson",
+    "Design de Marcas e Marketing: João",
+    "Roteiro: Ana Beatriz",
+    "Supervisão: Priscylla Lopes",
+  ]],
   ["Músicas", [
     "Menu principal: “16-bit Relationship”, de Yoshiyuki Tatsuya · Pixabay (Licença de Conteúdo Pixabay: uso gratuito, sem custo)",
     "Cidade e prédios: “City Sunshine”, de Kevin MacLeod · FreePD (domínio público, CC0)",
@@ -708,14 +712,14 @@ CT.CREDITOS = [
   ]],
   ["Personagens", [
     "Animações e personagens de apoio: Michelle e X Bot · Mixamo/Adobe (uso gratuito, inclusive em projetos institucionais e comerciais)",
-    "Pricylla: criada a partir de um desenho enviado pela equipe, sobre a Michelle do Mixamo (cabelo, rosto, roupa social, sapatos, colar e óculos refeitos para o jogo)",
+    "Priscila: criada a partir de um desenho enviado pela equipe, sobre a Michelle do Mixamo (cabelo, rosto, roupa social, sapatos, colar e óculos refeitos para o jogo)",
     "Bia, a organizadora da Bia Festas: criada a partir de um desenho enviado pela equipe, sobre a Michelle do Mixamo (cabelo, rosto, blazer xadrez, blusa preta, calça, salto e brincos dourados refeitos para o jogo)",
     "Lorena, a ouvidora: criada a partir de um desenho enviado pela equipe, sobre a Michelle do Mixamo (cabelo ondulado, rosto, blusa listrada e brincos de pérolas refeitos para o jogo)",
-    "Ana: criada a partir de um desenho enviado pela equipe, sobre a Michelle do Mixamo (tranças, rosto, camisa, acessórios e roupas refeitos para o jogo)",
-    "Caio: criado a partir de um desenho enviado pela equipe, sobre um avatar Ready Player Me (barba, cabelo, aparelho, camiseta e corrente refeitos para o jogo)",
+    "Ana (estudante de jornalismo): criada a partir de um desenho enviado pela equipe, sobre a Michelle do Mixamo (tranças, rosto, camisa, acessórios e roupas refeitos para o jogo)",
+    "José: criado a partir de um desenho enviado pela equipe, sobre um avatar Ready Player Me (barba, cabelo, aparelho, camiseta e corrente refeitos para o jogo)",
     "Prefeito: criado a partir de um desenho enviado pela equipe, sobre um avatar Ready Player Me (licença Creative Commons 4.0 para uso não comercial; rosto, cabelo, óculos e camisa refeitos para o jogo)",
     "Paulo: criado a partir de um desenho enviado pela equipe, sobre um avatar Ready Player Me (licença Creative Commons 4.0 para uso não comercial; rosto, cabelo, terno e gravata refeitos para o jogo)",
-    "Ana Beatriz: criada a partir de um desenho enviado pela equipe, sobre a Michelle do Mixamo (cabelo, rosto, casaco de oncinha e roupas refeitos para o jogo)",
+    "Ana (comunicadora digital): criada a partir de um desenho enviado pela equipe, sobre a Michelle do Mixamo (cabelo, rosto, casaco de oncinha e roupas refeitos para o jogo)",
     "Corrupson: criado a partir de um desenho enviado pela equipe; malha nova sobre o esqueleto e as animações do RobotExpressive, de Tomás Laulhé (domínio público, CC0)",
     "Seu Lima (guarda municipal): criado a partir de uma foto enviada pela equipe, sobre um avatar Ready Player Me (rosto, sorriso, farda e boné refeitos para o jogo)",
     "Seu Antônio: criado a partir de um desenho enviado pela equipe, sobre um avatar Ready Player Me (rosto, cabelo, camisa e relógio refeitos para o jogo)",

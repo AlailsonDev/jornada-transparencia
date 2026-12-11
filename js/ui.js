@@ -25,7 +25,7 @@ window.CT = window.CT || {};
     </svg>`;
   };
 
-  /** logos da Prefeitura e do CRI (CT.CONFIG.logosApoio) */
+  /** logos da Prefeitura, da Controladoria e do Ctrl Lab (CT.CONFIG.logosApoio) */
   UI.supportLogos = function () {
     return (CT.CONFIG.logosApoio || []).map((l, i) => (i ? '<span class="logo-sep" aria-hidden="true"></span>' : "") + `<img class="logo-${esc(l.id || (l.arquivo.split("/").pop() || "").replace(/\.\w+$/, ""))}" src="${esc(l.arquivo)}" alt="${esc(l.nome)}" title="${esc(l.nome)}">`).join("");
   };

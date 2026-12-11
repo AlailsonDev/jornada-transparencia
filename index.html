@@ -18,11 +18,16 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <!-- ABERTURA (antes do menu): logo do CRI + "Games Institucionais" sobre fundo branco -->
+  <!-- ABERTURA (antes do menu): logo do Ctrl Lab + "Games Institucionais" + logos da Prefeitura e da Controladoria, sobre fundo branco -->
   <div id="intro" aria-hidden="true">
     <div class="intro-mark">
       <img src="assets/logos/ctrl-lab.png" alt="">
       <div class="intro-games"><span class="ig-a">Games</span> <span class="ig-b">Institucionais</span></div>
+      <div class="intro-apoio">
+        <img class="ia-prefeitura" src="assets/logos/prefeitura-jaboatao.png" alt="Prefeitura do Jaboatão dos Guararapes">
+        <span class="ia-sep" aria-hidden="true"></span>
+        <img class="ia-cgm" src="assets/logos/cgm.png" alt="Controladoria Geral do Município">
+      </div>
     </div>
     <p class="intro-gate" hidden><span class="only-kbd">Clique ou pressione qualquer tecla para começar</span><span class="only-touch">Toque na tela para começar</span></p>
   </div>
@@ -247,7 +252,7 @@
   <script src="vendor/SkeletonUtils.js"></script>      <!-- cópia de personagens com esqueleto -->
   <script src="js/data.js"></script>      <!-- CONTEÚDO: perguntas, NPCs, textos -->
   <script src="js/utils.js"></script>     <!-- utilitários, texturas, colisão, som -->
-  <script src="js/intro.js"></script>     <!-- abertura (logo do CRI + efeito sonoro) -->
+  <script src="js/intro.js"></script>     <!-- abertura (logos + efeito sonoro) -->
   <script src="js/characters.js"></script><!-- personagens (fábricas + substitutos provisórios) -->
   <script src="js/models.js"></script>    <!-- modelos 3D externos (GLB), animações, objetos -->
   <script src="js/atmosphere.js"></script><!-- tempo, estações, clima, iluminação noturna -->
