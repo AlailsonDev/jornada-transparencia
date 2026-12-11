@@ -1,10 +1,10 @@
-/* Gera public/assets/modelos/js/<arquivo>.glb.js para cada .glb de public/assets/modelos/originais/
- * (e public/assets/logos/js/logos.js com os logos dos outdoors).
+/* Gera assets/modelos/js/<arquivo>.glb.js para cada .glb de assets/modelos/originais/
+ * (e assets/logos/js/logos.js com os logos dos outdoors).
  * Uso (com Node.js instalado), dentro da pasta do jogo:
  *   node ferramentas/embutir-modelos.js
  * Sem Node.js? Use ferramentas/embutir-modelo.html no navegador. */
 const fs = require("fs"), path = require("path");
-const base = path.join(__dirname, "..", "public", "assets", "modelos");
+const base = path.join(__dirname, "..", "assets", "modelos");
 const src = path.join(base, "originais"), out = path.join(base, "js");
 fs.mkdirSync(out, { recursive: true });
 for (const f of fs.readdirSync(src).filter((f) => f.toLowerCase().endsWith(".glb"))) {
@@ -15,7 +15,7 @@ for (const f of fs.readdirSync(src).filter((f) => f.toLowerCase().endsWith(".glb
 
 /* Logos (assets/logos/*.png) → assets/logos/js/logos.js, para virarem textura dos
  * outdoors da cidade mesmo com o jogo aberto direto do computador (file://). */
-const logos = path.join(__dirname, "..", "public", "assets", "logos");
+const logos = path.join(__dirname, "..", "assets", "logos");
 const outL = path.join(logos, "js");
 fs.mkdirSync(outL, { recursive: true });
 const mapa = {};

@@ -3,7 +3,7 @@
   "short_name": "Jornada",
   "description": "Jogo educativo do Dia da Transparência",
   "lang": "pt-BR",
-  "start_url": "./",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "fullscreen",
   "orientation": "landscape",
