@@ -31,6 +31,13 @@ window.CT = window.CT || {};
   };
   UI.rankingAtivo = () => CT.CONFIG.rankingAtivo !== false;
   UI.init = function () {
+    // título: se a imagem falhou antes de logos.js carregar, tenta agora a cópia embutida
+    const tit = $("game-title"), timg = $("game-title-img"), temb = (window.CT_LOGOS_EMBUTIDOS || {})["assets/logos/titulo.png"];
+    if (tit && timg && temb && (tit.classList.contains("sem-imagem") || (timg.complete && !timg.naturalWidth))) {
+      timg.onerror = () => tit.classList.add("sem-imagem");
+      timg.onload = () => tit.classList.remove("sem-imagem");
+      timg.src = temb;
+    }
     // ranking oculto (CT.CONFIG.rankingAtivo = false): tira o botão e os textos que falam dele
     if (!UI.rankingAtivo()) {
       $("btn-ranking").hidden = true;

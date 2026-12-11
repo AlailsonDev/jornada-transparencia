@@ -101,19 +101,28 @@ button:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
 .music-chip[aria-pressed="false"] .music-bars i { background: var(--ink-soft); }
 @media (prefers-reduced-motion: reduce) { .music-chip.playing .music-bars i { animation: none; height: 70%; } }
 .logo-sep { width: 1px; align-self: stretch; background: #D9DFEA; }
-/* título: imagem (assets/logos/titulo.*) com fundo transparente; encolhe pela largura e pela altura da tela */
+/* título: imagem (assets/logos/titulo.png) com fundo transparente; encolhe pela largura e pela altura da tela.
+   Se a imagem não carregar, o h1 ganha .sem-imagem e aparece o título em texto (o visual antigo). */
 .game-title { margin: 0; line-height: 0; position: relative; isolation: isolate; }
-/* halo escuro atrás do título: as letras são claras e precisam de contraste sobre a cidade */
+/* halo escuro atrás da imagem: as letras são claras e precisam de contraste sobre a cidade */
 .game-title::before {
   content: ""; position: absolute; inset: -35% -10%; z-index: -1; pointer-events: none;
   background: radial-gradient(closest-side, rgba(9, 22, 46, 0.85) 45%, rgba(9, 22, 46, 0.5) 72%, rgba(9, 22, 46, 0) 100%);
 }
-.game-title picture { display: block; }
-.game-title img {
+.game-title-img {
   display: block; width: 100%; height: auto; max-height: 30vh; max-height: 30dvh;
   object-fit: contain; object-position: left center;
   filter: drop-shadow(0 4px 18px rgba(5, 12, 30, 0.55));
 }
+.game-title-text { display: none; }
+.game-title.sem-imagem::before, .game-title.sem-imagem .game-title-img { display: none; }
+.game-title.sem-imagem {
+  font-family: var(--f-display); font-weight: 800; line-height: 0.9;
+  font-size: clamp(2.6rem, min(6.4vw, 10.5vh), 5.8rem); letter-spacing: -0.035em; text-wrap: balance;
+  text-shadow: 0 6px 40px rgba(5, 12, 30, 0.45);
+}
+.game-title.sem-imagem .game-title-text { display: inline; }
+.game-title-text span { display: block; color: var(--amber); }
 
 /* botões da tela de vitória */
 .btn-primary {
@@ -688,7 +697,8 @@ body.touch #prompt { white-space: normal; text-align: center; justify-content: c
   .title-card { max-width: 920px; width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(230px, 320px); column-gap: clamp(20px, 4vw, 48px); row-gap: 10px; align-items: center; }
   .title-card > * { grid-column: 1; }
   .game-title { grid-row: 1; }
-  .game-title img { max-height: 34vh; max-height: 34dvh; }
+  .game-title-img { max-height: 34vh; max-height: 34dvh; }
+  .game-title.sem-imagem { font-size: clamp(1.9rem, min(5.4vw, 10vh), 3.2rem); }
   .title-lead { grid-row: 2; font-size: 0.9rem; line-height: 1.45; }
   .title-logos { grid-row: 3; justify-self: start; padding: 6px 10px; gap: 8px; } /* só a largura dos logos */
   .title-logos img { height: 20px; }

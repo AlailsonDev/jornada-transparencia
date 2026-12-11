@@ -33,11 +33,11 @@
   <!-- TELA INICIAL -->
   <section id="title-screen" aria-label="Tela inicial">
     <div class="title-card">
-      <h1 class="game-title">
-        <picture>
-          <source srcset="assets/logos/titulo.webp" type="image/webp">
-          <img src="assets/logos/titulo.png" width="1400" height="289" alt="A Jornada da Transparência" decoding="async" fetchpriority="high">
-        </picture>
+      <!-- título: imagem; se ela não carregar, tenta a cópia embutida (logos.js) e, por fim, mostra o texto -->
+      <h1 class="game-title" id="game-title">
+        <img class="game-title-img" id="game-title-img" src="assets/logos/titulo.png" width="1400" height="289" alt="A Jornada da Transparência" decoding="async" fetchpriority="high"
+          onerror="this.onerror=function(){this.parentNode.classList.add('sem-imagem')};var e=window.CT_LOGOS_EMBUTIDOS&amp;&amp;CT_LOGOS_EMBUTIDOS['assets/logos/titulo.png'];if(e)this.src=e;else this.parentNode.classList.add('sem-imagem')">
+        <span class="game-title-text">A Jornada da <span>Transparência</span></span>
       </h1>
       <p class="title-lead" id="title-lead"></p>
       <nav class="menu-list title-menu" id="title-menu" aria-label="Menu principal">
