@@ -29,7 +29,7 @@ from PIL import Image, ImageFilter
 ORIG = os.path.join(HERE, '..', '..', 'assets', 'modelos', 'originais')
 PERFIL = sys.argv[1] if len(sys.argv) > 1 else 'senhor'
 GUARDA = PERFIL == 'guarda'
-PREF = PERFIL == 'prefeito'   # o Prefeito (desenho-prefeito.png): calvo, óculos, camisa social branca
+PREF = PERFIL == 'prefeito'   # o Prefeito (desenho-prefeito.png): entradas fundas e cabelo ralo no alto, óculos, camisa social branca
 SAIDA = os.path.join(ORIG, 'guarda-lima.glb' if GUARDA else 'prefeito.glb' if PREF else 'senhor-camisa.glb')
 rng = np.random.default_rng(5)
 g = GLB(os.path.join(ORIG, 'rpm-homem-b.glb'))
@@ -74,6 +74,10 @@ if PREF:
     topo_lim = 1.797 + 0.035 * np.clip(-f, 0, 1) ** 1.5
     Fh = np.minimum(Fh, topo_lim - y)
     Fh = np.where((f > 0.62) & (y > 1.70), -0.01, Fh)
+    # cabelo curto e ralo no alto: a testa segue alta, com entradas fundas nas têmporas
+    z_linha = 0.074 - 0.034 * np.exp(-((ax - 0.054) / 0.02) ** 2)
+    Ftopo = np.minimum(z_linha - z, y - 1.785)
+    Fh = np.maximum(Fh, Ftopo)
 beard_top = np.where(ax < 0.02, 1.683, np.where(ax < 0.058, 1.69 + (ax - 0.02) * 0.35, 1.703 + (ax - 0.058) * 1.7))
 el = (x / 0.027) ** 2 + ((y - 1.6565) / 0.0098) ** 2
 eb = ((ax - 0.037) / 0.030) ** 2 + ((y - 1.7425 + (ax - 0.037) * 0.10) / (0.0058 if GUARDA else 0.0075)) ** 2   # sobrancelhas grossas
@@ -162,6 +166,11 @@ if PREF:
     gris = (0.08 + 0.42 * suave(fT, 0.0, 0.4) * suave(0.85 - fT, 0, 0.2)) * (0.55 + 0.45 * (fio > 0.5))
     cab = cab * (1 - gris[..., None]) + cor('#9A9893')[None, None, :] * (0.7 + 0.5 * fio[..., None]) * gris[..., None]
     cab = np.where((FB > FH)[..., None], cor('#241E1B')[None, None, :] * (0.8 + 0.5 * fio[..., None]), cab)
+if PREF:   # no alto, a linha da testa é irregular: mechas finas que rareiam para a frente
+    topo = suave(Y, 1.785, 1.80) * (FH >= FB)
+    mecha = 0.5 + 0.28 * np.sin(X * 900 + 5 * np.sin(Z * 60)) + 0.22 * np.sin(X * 2100 + 1.7)
+    franja = np.clip((FH + 0.002 - 0.016 * mecha) / 0.004, 0, 1)
+    alpha = alpha * (1 - topo) + franja * topo * (0.90 + 0.10 * fio)
 m = alpha[..., None]
 out = out * (1 - m) + cab * m
 skin2 = Image.fromarray((out.clip(0, 1) * 255).astype(np.uint8))
@@ -177,6 +186,7 @@ used = np.unique(tri)
 remap = -np.ones(len(P), dtype=np.int64); remap[used] = np.arange(len(used))
 taper = np.clip((Fh - 0.0005) / 0.016, 0, 1)
 d = (0.0035 + 0.012 * np.clip((y - 1.78) / 0.05, 0, 1) * np.clip(f + 0.6, 0.3, 1)).astype(np.float32)
+if PREF: d = np.where(y > 1.785, 0.0035, d); taper = np.clip((Fh - 0.012) / 0.03, 0, 1) * (y > 1.785) + taper * (y <= 1.785)   # rente, sem degrau na testa
 d = 0.0008 + (d - 0.0008) * taper
 d += (rng.random(len(P)).astype(np.float32) - 0.5) * 0.0010 * taper
 if len(tri):   # (o guarda não tem casca: cabelo raspado)

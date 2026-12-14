@@ -511,7 +511,7 @@ CT.MODELOS = {
       cabeca: { abaixoDoTopo: 0.2, frente: 0.1 }, torso: { frente: 0.13, altura: 0.04, costas: 0.17 } },
     // Seu Lima, guarda municipal do pórtico de boas-vindas (feito a partir de uma foto):
     // o mesmo avatar do José, com sorriso largo, farda, boné de guarda e coturnos (tudo no arquivo).
-    // O Prefeito (desenho da equipe): calvo, óculos de armação fina, camisa social branca.
+    // O Prefeito (desenho da equipe): testa larga com entradas e cabelo curto no alto, óculos de armação fina, camisa social branca.
     prefeito: { arquivo: "prefeito.glb", altura: 1.74, origem: "Ready Player Me (Babylon.js), adaptado a partir do desenho",
       cabeca: { abaixoDoTopo: 0.14, frente: 0.1 }, torso: { frente: 0.13, altura: 0.02, costas: 0.16 } },
     guarda: { arquivo: "guarda-lima.glb", altura: 1.74, origem: "Ready Player Me (Babylon.js), adaptado a partir de uma foto",
@@ -700,12 +700,13 @@ CT.CREDITOS_AVISO = "Todos os recursos de terceiros usados neste jogo (músicas,
 
 // Cada linha: [título, texto] ou [título, [item, item, ...]]
 CT.CREDITOS = [
-  ["Realização", [
+  ["Realização", "Controladoria Geral do Município do Jaboatão dos Guararapes"],
+  ["Produção", [
     "Programação e Direção Criativa: Alailson Barbosa",
     "Design de logos e Publicidade: João Filgueira",
     "Roteiro: Ana Beatriz",
     "Revisão Técnica e Testes: Beatriz Arruda",
-    "Supervisão: Priscylla Lopes",
+    "Supervisão: Pricylla Lopes",
   ]],
   ["Músicas", [
     "Menu principal: “16-bit Relationship”, de Yoshiyuki Tatsuya · Pixabay (Licença de Conteúdo Pixabay: uso gratuito, sem custo)",
