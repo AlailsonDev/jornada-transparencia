@@ -606,7 +606,8 @@ window.CT_MODELOS_EMBUTIDOS = window.CT_MODELOS_EMBUTIDOS || {};
         ch._clapT = (ch._clapT || 0) + dt;
         const per = ch.palmaBatida || 0.5, k = (ch._clapT / per + (ch.palmaFase || 0)) % 1;
         const ab = Math.pow(Math.sin(Math.PI * k), 0.7);                  // 0 = palma, 1 = mãos abertas
-        inner.position.y = Math.abs(Math.sin(Math.PI * (ch._clapT / per + (ch.palmaFase || 0)))) * 0.035;
+        const sentado = ch.sentado && ch.sit;                              // sentado (Prefeito): só os braços se mexem
+        if (!sentado) inner.position.y = Math.abs(Math.sin(Math.PI * (ch._clapT / per + (ch.palmaFase || 0)))) * 0.035;
         model.updateMatrixWorld(true);
         const rq = root.getWorldQuaternion(new THREE.Quaternion());
         const F = new THREE.Vector3(0, 0, 1).applyQuaternion(rq), L = new THREE.Vector3(1, 0, 0).applyQuaternion(rq);
@@ -619,7 +620,7 @@ window.CT_MODELOS_EMBUTIDOS = window.CT_MODELOS_EMBUTIDOS || {};
         });
         // balanço do corpo no grupo interno (absoluto): girar o osso da coluna somava a
         // rotação a cada quadro nos modelos cuja animação parada não mexe nesse osso
-        inner.rotation.z = Math.sin(Math.PI * 2 * (ch._clapT / (per * 4))) * 0.05;
+        inner.rotation.z = sentado ? 0 : Math.sin(Math.PI * 2 * (ch._clapT / (per * 4))) * 0.05;
       } else if (ch._clapT) { inner.rotation.z = 0; ch._clapT = 0; }
       // braços cruzados (ch.bracosCruzados, ex.: a Bia na festa): braços junto ao corpo e
       // antebraços cruzados na frente da barriga, o esquerdo por cima; vale parado e conversando

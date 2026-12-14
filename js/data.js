@@ -151,7 +151,8 @@ CT.PREDIOS = [
     npc: {
       nome: "Prefeito", chamado: "o Prefeito", modelo: "prefeito",
       cargo: "Prefeito do Jaboatão dos Guararapes",
-      placa: "Prefeito - Portal da Transparência", mesaChefe: true, local: "na mesa dele" },
+      placa: "Prefeito - Portal da Transparência", mesaChefe: true, local: "na mesa dele",
+      aplaude: true }, // no acerto, bate palmas sentado em vez de dançar,
     curiosidade: [
       "Olá! Que bom ter você por aqui! Você sabia que existe um lugar onde qualquer pessoa pode descobrir como o dinheiro da cidade é arrecadado e utilizado?\n\nEsse lugar é o Portal da Transparência!\n\nNele, podemos consultar receitas, despesas, contratos, compras e até acompanhar as obras municipais.\n\nE o melhor: qualquer pessoa pode acessar, sem precisar de senha ou cadastro!",
       "E sabe por que essas informações precisam estar disponíveis?\n\nPorque a transparência é um direito de todos! Desde 2009, existe uma lei chamada Lei da Transparência, que obriga os governos a divulgar pela internet informações sobre o uso do dinheiro público.\n\nAssim, todo mundo pode acompanhar como o dinheiro da cidade está sendo utilizado!",

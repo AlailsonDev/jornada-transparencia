@@ -766,7 +766,7 @@ window.CT = window.CT || {};
         refreshStatuses();
         A.play("correct");
         UI.fx.confetti(140);
-        room.npc.mode = "celebrate"; player.mode = "celebrate";
+        room.npc.mode = d.npc.aplaude ? "clap" : "celebrate"; player.mode = "celebrate";
         const c = UI.dialog.cfg;
         c.pontosTexto = sc.texto;
         c.extraAcerto = sc.detalhe + ". " + (idx < N - 1 ? `Próximo prédio liberado: ${idx + 2} · ${CT.PREDIOS[idx + 1].nome}.` : `Todos os prédios concluídos! O desafio final aguarda na ${CT.BOSS.predio}.`);
