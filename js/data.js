@@ -700,9 +700,10 @@ CT.CREDITOS_AVISO = "Todos os recursos de terceiros usados neste jogo (músicas,
 // Cada linha: [título, texto] ou [título, [item, item, ...]]
 CT.CREDITOS = [
   ["Realização", [
-    "Programação e Direção Criativa: Alailson",
-    "Design de Marcas e Marketing: João",
+    "Programação e Direção Criativa: Alailson Barbosa",
+    "Design de logos e Publicidade: João Filgueira",
     "Roteiro: Ana Beatriz",
+    "Revisão Técnica e Testes: Beatriz Arruda",
     "Supervisão: Priscylla Lopes",
   ]],
   ["Músicas", [
