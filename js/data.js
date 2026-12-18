@@ -111,7 +111,7 @@ CT.CONFIG = {
       projectId: "jornada-transparencia",
       appId: "1:467174166175:web:4a4b40ea114da350129caa",
     },
-    colecao: "ranking-2026-12",   // ranking zerado em 18/12/2026 (o anterior era "ranking-evento")
+    colecao: "ranking-2026-12b",   // ranking zerado em 18/12/2026 (antes: "ranking-2026-12" e "ranking-evento")
   },
 
   velocidadeCaminhada: 7.5,  // unidades por segundo
