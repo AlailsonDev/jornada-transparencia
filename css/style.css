@@ -482,6 +482,8 @@ body.boss-fight #hud, body.boss-fight #toast { display: none; }
 .rank-input-row .btn-primary { flex: none; }
 .rank-err { color: #FF8A80; font-weight: 700; }
 .rank-note { color: var(--ink-soft); font-size: 0.82rem; }
+.rank-espera { display: block; margin: 0 auto; line-height: 1.5; }
+.rank-espera b { color: var(--amber); }
 .rank-pos { margin: 0; font-size: 1.12rem; }
 .rank-pos b { color: var(--amber); }
 .rank-wrap { width: 100%; overflow-x: auto; border-radius: var(--r-m); border: 1px solid var(--glass-line); background: rgba(5, 14, 32, 0.45); }

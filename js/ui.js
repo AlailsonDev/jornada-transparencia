@@ -588,8 +588,20 @@ window.CT = window.CT || {};
     vitoria: '<svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="#FFB020"/><circle cx="60" cy="60" r="44" fill="#16305C"/><path d="M60 28 L68 50 L92 50 L73 64 L80 87 L60 73 L40 87 L47 64 L28 50 L52 50Z" fill="#FFB020"/></svg>',
     desistiu: '<svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="#8FA3C4"/><circle cx="60" cy="60" r="44" fill="#16305C"/><path d="M45 88V32M45 34h34l-8 12 8 12H45" fill="none" stroke="#CFE0FF" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg>',
   };
+  /* espera entre registros no ranking (CT.CONFIG.rankingEsperaMinutos), contada neste aparelho */
+  const CHAVE_ESPERA = "jornada-transparencia-ultimo-registro";
+  function minutosDeEspera() {
+    const min = +CT.CONFIG.rankingEsperaMinutos || 0;
+    if (min <= 0) return 0;
+    let ult = 0;
+    try { ult = +localStorage.getItem(CHAVE_ESPERA) || 0; } catch (e) { return 0; }
+    const resta = ult + min * 60000 - Date.now();
+    return resta > 0 && resta <= min * 60000 ? Math.ceil(resta / 60000) : 0;   // relógio voltou no tempo: não bloqueia para sempre
+  }
   UI.showEnd = function (tipo, st, h) {
     const v = $("victory"), R = CT.Ranking;
+    const espera = UI.rankingAtivo() ? minutosDeEspera() : 0;
+    const comForm = UI.rankingAtivo() && !espera;
     fimAtual = null;
     const kicker = tipo === "vitoria" ? "Jornada concluída" : "Partida encerrada";
     const title = tipo === "vitoria" ? (st.genero === "f" && CT.FINAL.tituloFeminino ? CT.FINAL.tituloFeminino : CT.FINAL.titulo) : CT.ENCERRADA.titulo;
@@ -605,7 +617,8 @@ window.CT = window.CT || {};
         <div class="stat"><b>${R.tempoTexto(st.tempo)}</b><span>tempo de partida</span></div>
       </div>
       <p class="victory-msg">${paras(msg)}</p>
-      ${UI.rankingAtivo() ? `<div class="end-rank" id="end-rank">
+      ${espera ? `<div class="end-rank"><p class="rank-form rank-espera">Uma partida deste aparelho já entrou no ranking há pouco. Esta pontuação não será registrada: você poderá registrar de novo em <b>${espera} ${espera === 1 ? "minuto" : "minutos"}</b>.</p></div>` : ""}
+      ${comForm ? `<div class="end-rank" id="end-rank">
         <form class="rank-form" id="rank-form" autocomplete="off" novalidate>
           <label for="rank-name">Digite seu nome para registrar a pontuação no ranking</label>
           <div class="rank-input-row">
@@ -616,7 +629,7 @@ window.CT = window.CT || {};
           ${st.faseInicial > 0 ? `<small class="rank-note">Partida iniciada na fase ${st.faseInicial + 1} (pela seleção de fases).</small>` : ""}
         </form>
       </div>` : ""}
-      <div class="victory-actions" id="end-actions"${UI.rankingAtivo() ? " hidden" : ""}>
+      <div class="victory-actions" id="end-actions"${comForm ? " hidden" : ""}>
         <button class="btn-primary" id="btn-replay">JOGAR NOVAMENTE</button>
         ${tipo === "vitoria" && h.explore ? '<button class="btn-ghost" id="btn-explore">CONTINUAR EXPLORANDO</button>' : ""}
         <button class="btn-ghost" id="btn-home">TELA INICIAL</button>
@@ -624,7 +637,7 @@ window.CT = window.CT || {};
       <div class="victory-org"><div class="victory-logos">${UI.supportLogos() || UI.emblem()}</div><span>${esc(CT.CONFIG.evento)}</span></div>
     </div>`;
     v.hidden = false; v.scrollTop = 0;
-    if (!UI.rankingAtivo()) {   // ranking oculto: sem registro de nome, botões já aparecem
+    if (!comForm) {   // ranking oculto ou em espera: sem registro de nome, botões já aparecem
       $("btn-replay").onclick = h.replay;
       if ($("btn-explore")) $("btn-explore").onclick = h.explore;
       $("btn-home").onclick = h.home;
@@ -637,6 +650,7 @@ window.CT = window.CT || {};
       const nome = R.limparNome(input.value);
       if (nome.replace(/[^\p{L}\p{N}]/gu, "").length < 2) { $("rank-err").hidden = false; input.focus(); CT.Audio.play("locked"); return; }
       const res = h.registrar(nome);
+      try { localStorage.setItem(CHAVE_ESPERA, String(Date.now())); } catch (e2) { /* sem armazenamento: sem espera */ }
       CT.Audio.play("correct");
       fimAtual = { nome, id: res.registro.id };
       renderEndRank();

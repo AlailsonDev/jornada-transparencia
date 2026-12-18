@@ -98,6 +98,11 @@ CT.CONFIG = {
   // ninguém registra o nome e nada é enviado ao Firebase. Volte para true
   // para reativar tudo exatamente como era.
   rankingAtivo: true,
+  // Depois de registrar o nome no ranking, o mesmo aparelho só pode registrar
+  // de novo depois destes minutos (evita jogar várias vezes seguidas só para
+  // subir no ranking). As partidas nesse intervalo continuam valendo pontos,
+  // mas não entram no ranking. Use 0 para não ter espera.
+  rankingEsperaMinutos: 20,
 
   rankingOnline: {
     firebase: {
