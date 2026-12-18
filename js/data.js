@@ -97,7 +97,7 @@ CT.CONFIG = {
   // calculada e mostrada no fim da partida, mas o botão RANKING some do menu,
   // ninguém registra o nome e nada é enviado ao Firebase. Volte para true
   // para reativar tudo exatamente como era.
-  rankingAtivo: false,
+  rankingAtivo: true,
 
   rankingOnline: {
     firebase: {
